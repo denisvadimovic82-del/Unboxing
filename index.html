@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Распаковка: путь стримера</title>
+<title>Мама, я в эфире! — симулятор стримера</title>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f5f0e6;--bg2:#ebe4d4;--ink:#1b1810;--mut:#7a705c;--card:#fffdf7;--ln:#d8cdb3;--g1:#e9c46a;--g2:#b8892f;--c0:#8b93a1;--c1:#2fa874;--c2:#3b82f6;--c3:#e0a100;--c4:#b537e0;color-scheme:light}
+:root{--bg:#f5f0e6;--bg2:#ebe4d4;--ink:#1b1810;--mut:#7a705c;--card:#fffdf7;--ln:#d8cdb3;--g1:#d9a38f;--g2:#a4574a;--c0:#8b93a1;--c1:#2fa874;--c2:#3b82f6;--c3:#e0a100;--c4:#b537e0;color-scheme:light}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0a0c11;--bg2:#12151d;--ink:#f2ead8;--mut:#9a927f;--card:#161a24;--ln:#2a2f3d;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0a0c11;--bg2:#12151d;--ink:#f2ead8;--mut:#9a927f;--card:#161a24;--ln:#2a2f3d;color-scheme:dark}
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -20,8 +20,8 @@ header small{display:block;color:var(--mut);font-size:13px}
 .pb{grid-column:1/3;height:4px;background:var(--ln);margin:6px -16px 0}.pb i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2))}.fs{font-size:20px;width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--card);color:var(--ink);cursor:pointer}
 main{flex:1;overflow:auto;padding:6px 14px 24px}
 nav{display:flex;border-top:1px solid var(--ln);background:var(--bg2)}
-nav button{flex:1;font:700 12px Manrope,sans-serif;padding:13px 2px;background:none;color:var(--mut);border:0;cursor:pointer}
-nav button.on{color:var(--g2);box-shadow:inset 0 3px var(--g2)}
+nav button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:2px;font:700 clamp(9px,2.8vw,12px) Manrope,sans-serif;padding:8px 0;background:none;color:var(--mut);border:0;cursor:pointer}
+nav span{font-size:20px;line-height:1.2}nav button.on{color:var(--g2);box-shadow:inset 0 3px var(--g2)}
 :root:not([data-theme="light"]) nav button.on{color:var(--g1)}
 h3{font:700 21px "Playfair Display",Georgia,serif;margin:18px 0 8px}
 .card{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:12px;margin-bottom:10px;display:flex;gap:12px;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
@@ -34,7 +34,8 @@ button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 .tag0{color:var(--c0)}.tag1{color:var(--c1)}.tag2{color:var(--c2)}.tag3{color:var(--c3)}.tag4{color:var(--c4)}
 .gb{height:8px;background:var(--ln);border-radius:4px;margin:3px 0 10px;overflow:hidden}.gb i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2))}
 .chat{font-size:14px;color:var(--mut);overflow-wrap:anywhere;max-height:300px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--g2);border-radius:16px;padding:6px 14px;box-shadow:inset 0 0 0 3px var(--bg2),0 6px 20px rgba(0,0,0,.15)}.chat div{padding:6px 0;border-bottom:1px solid var(--ln)}.chat div:last-child{border:0}.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px}.sc{background:var(--card);border:1px solid var(--ln);border-radius:14px;padding:10px 12px;display:flex;flex-direction:column}.sc span{font-size:22px}.sc b{font:700 22px "Playfair Display",Georgia,serif}.sc small{color:var(--mut);font-size:12px}.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.sq{position:relative;aspect-ratio:1/1;border:2px solid var(--ln);border-radius:14px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,.18)}.sq .e{font-size:40px;line-height:1}.sq small{font-size:11px;line-height:1.15;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}.sq.no{opacity:.4;box-shadow:none}.sq .n{position:absolute;top:4px;right:7px;font-size:11px;font-weight:800}
-.ok{color:var(--c1)}
+.ok{color:var(--c1)}#ov{overflow:auto}#st{margin:auto}#ov.solid{background:var(--bg)}#ov.solid~#tt{z-index:11}.pks{display:grid;grid-template-columns:1fr 1fr;gap:6px}.pks .b{padding:8px 4px;font-size:13px}.hn{max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.intro{background:var(--card);color:var(--ink);border:2px solid var(--g2);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px}.ttl{text-align:center;margin-bottom:6px}.ttl b{display:block;font:700 30px/1.1 "Playfair Display",Georgia,serif}.ttl small{display:block;margin-top:4px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}.intro h2{margin:0;font:700 22px "Playfair Display",serif}.intro p{margin:4px 0 0;font-weight:800}.intro input{font:700 16px Manrope,sans-serif;padding:12px;border-radius:10px;border:1px solid var(--ln);background:var(--bg);color:var(--ink);text-align:center}.avs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.avs .b{font-size:26px;padding:6px}.intro .sel{border:2px solid var(--g2);box-shadow:0 0 10px var(--g2)}.pk small{display:block;font-weight:500;color:var(--mut)}.card .t small .tm{display:block;margin-top:8px;color:var(--ink);font-variant-numeric:tabular-nums}.sq.sec{border-color:#ffcc33;background:radial-gradient(circle,#ffcc3355,var(--card) 75%);box-shadow:0 0 14px #ffcc3399}.sq.sec small,.sq.sec .n{color:#d99a00;font-weight:800}.sq.sec.got{border-width:3px}.card.par{flex-wrap:wrap}.card.par .t{min-width:0}.card.par>.b{flex:1 0 100%}.stg b{white-space:nowrap}.sw{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid var(--ln)}.grp{color:var(--mut);font-size:13px;font-weight:800;margin:10px 0 4px}.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.cats .b{display:flex;flex-direction:column;align-items:center;padding:8px 2px;min-width:0;font-size:clamp(11px,3.4vw,14px)}.cats span{font-size:22px;line-height:1.2}.cats small{opacity:.65}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}header .clk{grid-column:1/3;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;font-weight:700}.trk{display:block;height:6px;background:var(--ln);border-radius:3px;overflow:hidden;margin:4px 0 2px}.trk i{display:block;height:100%;background:linear-gradient(90deg,var(--g1),var(--g2))}.stg{display:flex;justify-content:space-between;font-size:10px;gap:4px}.stg b{font-weight:500;opacity:.45}.stg b.on{opacity:1;font-weight:800}.note{color:var(--g2);font-weight:700}.chips .b{font-size:13px;padding:8px 10px;min-height:38px}.chips small{opacity:.65}.sc .ln{font-size:15px;line-height:1.25}.card.lf .t{min-width:0}.hw{display:block;margin-top:6px;border-top:1px dashed var(--ln);padding-top:6px}.hw span{display:block;font-size:12px}.hw i{font-style:normal;font-weight:800}.scene{background:linear-gradient(160deg,#1d2233,#0e1119);color:#f2ead8;border:1px solid var(--g2);border-radius:16px;padding:12px;margin:10px 0;text-align:center}.scene .live{color:#ff6b6b;font-weight:800;font-size:12px;text-align:left}.scene .big{font-size:48px;display:flex;justify-content:center;gap:14px;margin:6px 0}.scene .dec{font-size:20px;overflow-wrap:anywhere}.scene small{display:block;opacity:.7;margin-top:4px}.evc{background:var(--card);border:2px solid var(--g2);border-radius:14px;padding:12px;margin-bottom:10px}.evc small{display:block;color:var(--mut);margin:2px 0 8px}.evc .row{margin:0;flex-wrap:wrap}.evc .b{min-width:130px}.scene .q{border-top:1px solid #ffffff22;margin-top:8px;padding-top:8px}.scene .q small{opacity:.85}.scene .q .warn{color:#ff8a7a;opacity:1}.warn{color:#e5604d;font-weight:700}
 #ov{position:fixed;inset:0;background:rgba(5,6,10,.93);display:none;align-items:center;justify-content:center;z-index:9;color:#f2ead8;text-align:center;padding:20px}
 #st{max-width:360px;width:100%}
 #bx{font-size:130px;background:none;border:0;cursor:pointer;line-height:1;filter:drop-shadow(0 0 30px #e9c46a88)}
@@ -44,26 +45,137 @@ button:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
 .cf{position:fixed;top:-30px;font-size:28px;animation:cf 2.2s linear forwards;z-index:10;pointer-events:none}@keyframes cf{to{transform:translateY(110vh) rotate(360deg)}}
 #tt{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);max-width:92%;text-align:center;background:var(--card);color:var(--ink);border:1px solid var(--g2);border-radius:20px;padding:9px 16px;display:none;z-index:11;font-weight:700}
 @media (prefers-reduced-motion:reduce){.sh,.cf{animation:none}}
+/* ===== Оформление: разделы, карточки, чипы, статусы ===== */
+h3{display:flex;align-items:center;gap:10px;margin:28px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ln);font-size:22px}
+h3::before{content:"";flex:none;width:5px;height:1.1em;border-radius:3px;background:linear-gradient(var(--g1),var(--g2))}
+main>h3:first-child{margin-top:14px}
+.card{padding:14px;margin-bottom:12px;gap:14px;align-items:flex-start}
+.card .em{flex:none;width:52px;height:52px;display:flex;align-items:center;justify-content:center;font-size:34px;background:var(--bg2);border:1px solid var(--ln);border-radius:14px}
+.card .t{font-size:16px;line-height:1.3}
+.card .t small{margin-top:6px;line-height:1.5;font-size:13px}
+.card>.b,.card>.bb{align-self:center}
+.kv{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.kv>span{display:inline-flex;align-items:center;gap:4px;background:var(--bg2);border:1px solid var(--ln);border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;color:var(--ink);line-height:1.4}
+.kv>span.g{color:var(--c1);border-color:var(--c1);background:color-mix(in srgb,var(--c1) 12%,transparent)}
+.kv>span.a{color:var(--c3);border-color:var(--c3);background:color-mix(in srgb,var(--c3) 12%,transparent)}
+.st{display:flex;align-items:center;gap:6px;margin-top:10px;padding:7px 10px;border-radius:10px;font-size:13px;font-weight:800;border:1px solid var(--ln);background:var(--bg2);color:var(--mut);font-variant-numeric:tabular-nums}
+.st.on{color:var(--c1);border-color:var(--c1);background:color-mix(in srgb,var(--c1) 12%,transparent)}
+.st.cd{color:var(--c3);border-color:var(--c3);background:color-mix(in srgb,var(--c3) 12%,transparent)}
+.st.rd{color:var(--ink)}
+.card.act{border-color:var(--c1);box-shadow:0 0 0 2px color-mix(in srgb,var(--c1) 35%,transparent),0 6px 20px rgba(0,0,0,.12)}
+.grp{display:flex;align-items:center;gap:8px;text-transform:uppercase;letter-spacing:.06em;font-size:12px;margin:18px 0 8px}
+.grp::after{content:"";flex:1;height:1px;background:var(--ln)}
+.evc{box-shadow:0 6px 20px rgba(0,0,0,.12)}.evc b{font-size:17px;line-height:1.3}
+.evc small{line-height:1.45}
+/* ===== Адаптация под все экраны: узкие телефоны, планшеты, альбомная ориентация, вырезы ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:radial-gradient(120% 60% at 50% 0,var(--bg2),var(--bg));-webkit-tap-highlight-color:transparent}
+html,body{height:100%;height:100dvh}
+:root{padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+body{width:100%;max-width:680px;margin:0 auto;background:none;min-width:0}
+main{overflow-x:hidden;-webkit-overflow-scrolling:touch}
+button{touch-action:manipulation}
+img,svg,video{max-width:100%}
+.card .t,.sc,.sq,.evc,.scene,.intro{min-width:0;overflow-wrap:anywhere}
+.card{flex-wrap:wrap}
+.card .t{flex:1 1 150px}
+nav button{min-height:52px}
+#tt{bottom:calc(76px + env(safe-area-inset-bottom,0px));width:max-content}
+@media (min-width:700px){
+body{border-left:1px solid var(--ln);border-right:1px solid var(--ln);box-shadow:0 0 40px rgba(0,0,0,.15)}
+.ag{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:420px){
+.card>.bb{flex:1 1 100%;flex-direction:row}.card>.bb .b{flex:1}
+.card>.b{flex:1 1 100%}
+.row{flex-wrap:wrap}.row .b{flex:1 1 140px}
+}
+@media (max-width:380px){
+main{padding-left:10px;padding-right:10px}
+.mn{font-size:24px}
+h3{font-size:19px;margin:22px 0 10px}
+.card{padding:10px;gap:10px;margin-bottom:10px}
+.card .em{width:44px;height:44px;font-size:28px;border-radius:12px}
+.card .t{font-size:15px}.card .t small{font-size:12px}
+.b{padding:9px 10px;font-size:14px}
+.kv{gap:5px}.kv>span{font-size:11px;padding:2px 8px}
+.st{font-size:12px;padding:6px 8px}
+.evc .b{min-width:0;flex:1 1 100%}
+.scene .big{font-size:38px;gap:10px}.scene .dec{font-size:17px}
+.ag,.sg{gap:8px}.sq .e{font-size:32px}.sq small{font-size:10px}
+.sc b,.sc span{font-size:19px}
+.hn{max-width:110px}
+#bx{font-size:100px}#rv{padding:16px}#rv .em{font-size:70px}#rv h2{font-size:22px}#rv .ph{font-size:18px}
+.cats .b{font-size:11px}.pks .b{font-size:12px}.avs .b{font-size:22px}
+.chips .b{font-size:12px;padding:7px 8px}
+nav span{font-size:18px}
+}
+@media (max-width:330px){
+.ag{grid-template-columns:repeat(2,1fr)}
+.fs{width:40px;height:40px;font-size:18px}
+header{padding-left:12px;padding-right:12px}.pb{margin-left:-12px;margin-right:-12px}
+}
+@media (max-height:480px) and (orientation:landscape){
+header{padding-top:6px}.mn{font-size:22px}
+nav button{min-height:40px;padding:4px 0}nav span{font-size:16px}
+.scene{padding:8px;margin:6px 0}.scene .big{font-size:30px;margin:2px 0}
+#bx{font-size:80px}#rv .em{font-size:56px}#rv{padding:12px}
+#ov{align-items:flex-start}#tt{bottom:60px}
+}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+/* ===== Цвета текста: отдельные «читаемые» оттенки (контраст не ниже 4,5:1 на карточках и фоне) ===== */
+:root{--mut:#5c5440;--tc0:#525a69;--tc1:#17694a;--tc2:#1f5fcf;--tc3:#7a5500;--tc4:#8a1fb0;--tw:#b3281a;--ta:#8c3f33;--gt1:#a85845;--gt2:#7f3529}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--mut:#b3ab97;--tc0:#a3abb9;--tc1:#4fd09a;--tc2:#7aaefb;--tc3:#f0b92b;--tc4:#d27cf2;--tw:#ff7b6a;--ta:#e8a794;--gt1:#f0c0ad;--gt2:#e08a77}}
+:root[data-theme="dark"]{--mut:#b3ab97;--tc0:#a3abb9;--tc1:#4fd09a;--tc2:#7aaefb;--tc3:#f0b92b;--tc4:#d27cf2;--tw:#ff7b6a;--ta:#e8a794;--gt1:#f0c0ad;--gt2:#e08a77}
+.tag0{color:var(--tc0)}.tag1{color:var(--tc1)}.tag2{color:var(--tc2)}.tag3{color:var(--tc3)}.tag4{color:var(--tc4)}
+.ok{color:var(--tc1)}.note{color:var(--ta)}.warn{color:var(--tw)}
+:root:not([data-theme="x"]):not([data-theme="light"]) nav button.on,:root[data-theme="light"] nav button.on{color:var(--ta)}
+.gold{background:linear-gradient(90deg,var(--gt1),var(--gt2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.b{background:linear-gradient(135deg,#e8b6a3,#c47a68);color:#1a1305}
+.b.alt{background:var(--bg2);color:var(--ink)}
+.b:disabled{opacity:.6}
+.card.lk{opacity:.85}
+.sq.no{opacity:.72}
+.sq.sec small,.sq.sec .n{color:var(--tc3)}
+.stg b{opacity:.65;font-size:11px}.stg b.on{opacity:1}
+.cats small,.chips small{opacity:.85}
+.kv>span.g{color:var(--tc1)}.kv>span.a{color:var(--tc3)}
+.st.on{color:var(--tc1)}.st.cd{color:var(--tc3)}.st{color:var(--mut)}
+.chat{color:var(--mut)}
 </style>
 </head>
 <body>
 <header id="hd"></header>
 <main id="mn"></main>
-<nav><button data-t="shop">Магазин</button><button data-t="live">Эфир</button><button data-t="inv">Склад</button><button data-t="stu">Студия</button><button data-t="col">Альбом</button><button data-t="goal">Цели</button></nav>
+<nav><button data-t="life"><span aria-hidden="true">🏠</span>Жизнь</button><button data-t="live"><span aria-hidden="true">🔴</span>Эфир</button><button data-t="stu"><span aria-hidden="true">🎬</span>Студия</button><button data-t="shop"><span aria-hidden="true">🛒</span>Магазин</button><button data-t="inv"><span aria-hidden="true">📦</span>Склад</button><button data-t="col"><span aria-hidden="true">📖</span>Альбом</button><button data-t="goal"><span aria-hidden="true">🏆</span>Цели</button></nav>
 <div id="ov"><div id="st"></div></div>
 <div id="tt"></div>
 <script>
+/* скорость набора подписчиков: 1 — как раньше, .5 — вдвое медленнее */
+var SPD=.5;
 var CAP=6.2e9,WM=1.2e16,W=[60,28,9,2.6,.4],SUB=[1,3,10,40,150];
 var TH=[0,20,100,500,2500,12e3,6e4,3e5,1.5e6,8e6,3e7,1e8,3e8,7e8,1.5e9,2.5e9,3.5e9,4.5e9,5.5e9,6.1e9];
 var LN=["Новичок","Любитель","Энтузиаст","Блогер","Популярный блогер","Инфлюенсер","Топ-блогер","Звезда платформы","Знаменитость","Миллионник","Медиа-магнат","Телегигант","Голос поколения","Икона стиля","Мировая звезда","Культурный феномен","Планетарная величина","Легенда эпохи","Бог распаковок","Владыка эфира"];
 var BN=["Загадочная посылка","Посылка с сюрпризом","Коробка гика","Сюрприз","ПРЕМИУМ","Золотая коробка","Космо-контейнер","Квантовый ящик","Галактический кейс","Сундук пирата","Контейнер из порта","Грузовой корабль","Сокровищница","Банковский сейф","Резерв государства","Золотой запас планеты","Ящик Вселенной"];
 var BE=["📦","🎀","🎁","🧰","💼","👑","🛸","⚛️","🌌","☠️","🚛","🚢","🏰","🏦","🏛️","🪙","🌍"];
 var RN=["Хлам","Обычное","Редкое","Легенда","Миф"];
-var I=[[["🧦","Одинокий носок",15],["📱","Чехол на неизвестный телефон",40],["🦶","Пластиковая лапка",25],["🔑","Брелок без ключа",30],["🥄","Ложка-лопатка",10]],
-[["🎧","Наушники «как AirPods»",250],["⌚","«Умные» часы",400],["🔦","Фонарик",200],["🔋","Повербанк",300],["🖱️","Мышка с подсветкой",450]],
-[["🚁","Мини-дрон",900],["🎮","Консоль на 999 игр",1500],["📻","Ретро-радио",800],["🎙️","Микрофон-петличка",1000]],
-[["💎","Золотая карта",9000],["🤖","Робот-пылесос",6000],["📸","Экшн-камера",7500],["🛸","Квадрокоптер PRO",8000]],
-[["💍","Бриллиантовое кольцо",40000],["🪙","Золотой слиток",50000],["🏎️","Коллекционная Ferrari",60000]]];
+/* предметы по коробкам: BI[коробка][редкость] = [значок, название, цена в масштабе первой коробки] */
+var BI=[[[["🧦","Дырявый носок",15],["🥄","Гнутая ложка",33]],[["✏️","Простой карандаш",250],["🧼","Кусок мыла",390]],[["🧢","Кепка",850],["☂️","Зонтик",1250]],[["⏰","Будильник",7625]],[["🐷","Копилка с монетами",50000]]],
+[[["🎈","Сдутый шарик",15],["🪀","Йо-йо без нитки",33]],[["🖊️","Набор ручек",250],["☕","Кружка с надписью",390]],[["🧩","Пазл на 1000 деталей",850],["🛹","Скейтборд",1250]],[["🎸","Гитара",7625]],[["🚲","Складной велосипед",50000]]],
+[[["🔌","Спутанные провода",15],["💿","Поцарапанный диск",33]],[["🖱️","Мышка с подсветкой",250],["⌨️","Механическая клавиатура",390]],[["🎧","Геймерские наушники",850],["🕹️","Ретро-джойстик",1250]],[["🥽","Очки виртуальной реальности",7625]],[["🎮","Лимитированная консоль",50000]]],
+[[["🎊","Пакет конфетти",15],["🃏","Неполная колода",33]],[["🪁","Воздушный змей",250],["🔭","Детский телескоп",390]],[["🛴","Электросамокат",850],["📷","Моментальная камера",1250]],[["🚁","Дрон с камерой",7625]],[["🎹","Цифровое пианино",50000]]],
+[[["👔","Мятый галстук",15],["📎","Золочёная скрепка",33]],[["👜","Кожаная сумка",250],["🕶️","Брендовые очки",390]],[["📱","Флагманский смартфон",850],["💻","Тонкий ноутбук",1250]],[["⌚","Швейцарские часы",7625]],[["💼","Кейс с наличными",50000]]],
+[[["🏷️","Ценник от короны",15],["🧻","Люксовая туалетная бумага",33]],[["🧴","Редкий парфюм",250],["👞","Туфли ручной работы",390]],[["🧥","Шуба от кутюр",850],["🖋️","Перо с бриллиантом",1250]],[["📿","Жемчужное ожерелье",7625]],[["👑","Герцогская корона",50000]]],
+[[["🔩","Космический болт",15],["🥫","Тюбик борща",33]],[["🧑‍🚀","Перчатка космонавта",250],["🛰️","Обломок спутника",390]],[["📡","Антенна с орбиты",850],["🌑","Лунный грунт",1250]],[["🪖","Шлем первой экспедиции",7625]],[["🚀","Двигатель ракеты",50000]]],
+[[["🧪","Пустая пробирка",15],["📄","Черновик формулы",33]],[["🔬","Лазерный микроскоп",250],["🧲","Сверхмагнит",390]],[["🧬","Образец редкой ДНК",850],["🔋","Вечная батарейка",1250]],[["🤖","Андроид-прототип",7625]],[["⚛️","Квантовый процессор",50000]]],
+[[["🌫️","Банка космической пыли",15],["🗒️","Звёздная открытка",33]],[["🔮","Светящаяся сфера",250],["🪨","Кусок астероида",390]],[["🌠","Падающая звезда в капсуле",850],["🛸","Летающая тарелка",1250]],[["💠","Кристалл из туманности",7625]],[["🪐","Кольцо Сатурна",50000]]],
+[[["🪵","Гнилая доска",15],["🪢","Морской узел",33]],[["🍾","Бутылка с посланием",250],["🪝","Крюк капитана",390]],[["🦜","Чучело попугая",850],["🗡️","Абордажная сабля",1250]],[["💰","Мешок дублонов",7625]],[["🏴‍☠️","Флаг Чёрной Бороды",50000]]],
+[[["🍌","Переспелый банан",15],["📦","Мятая накладная",33]],[["🫘","Мешок кофе",250],["🛞","Комплект шин",390]],[["🏍️","Партия мотоциклов",850],["🚜","Новый трактор",1250]],[["🏎️","Гоночный болид",7625]],[["🚗","Контейнер суперкаров",50000]]],
+[[["🐚","Ракушка из трюма",15],["🦀","Краб-безбилетник",33]],[["🛟","Спасательный круг",250],["🛶","Резная пирога",390]],[["🚤","Скоростной катер",850],["🗿","Древний истукан",1250]],[["🚁","Палубный вертолёт",7625]],[["🛥️","Мегаяхта",50000]]],
+[[["🕯️","Огарок свечи",15],["🕸️","Вековая паутина",33]],[["🏺","Античная ваза",250],["🛡️","Рыцарский щит",390]],[["🖼️","Картина старого мастера",850],["⚔️","Меч короля",1250]],[["💍","Перстень императрицы",7625]],[["🥚","Яйцо Фаберже",50000]]],
+[[["🧾","Погашенный чек",15],["🔒","Сломанный замок",33]],[["💵","Пачка долларов",250],["📈","Пакет акций",390]],[["🪙","Редкая монета",850],["💳","Безлимитная карта",1250]],[["🧱","Паллета слитков",7625]],[["💎","Алмаз «Голубая мечта»",50000]]],
+[[["🗂️","Пыльная папка",15],["🖨️","Старая печать",33]],[["📕","Секретный архив",250],["🎖️","Орден за заслуги",390]],[["🚄","Личный поезд",850],["🏭","Алмазная фабрика",1250]],[["🛢️","Нефтяное месторождение",7625]],[["🏛️","Дворец с колоннами",50000]]],
+[[["🌱","Горшок с сорняком",15],["🧭","Ржавый компас",33]],[["🌳","Тысячелетний бонсай",250],["🦴","Кость мамонта",390]],[["🦖","Яйцо динозавра",850],["🏔️","Купчая на горную вершину",1250]],[["🌋","Ручной вулкан",7625]],[["🗽","Оригинал статуи",50000]]],
+[[["💨","Банка вакуума",15],["❄️","Вечная снежинка",33]],[["☄️","Хвост кометы",250],["🌙","Карманная луна",390]],[["☀️","Мини-солнце",850],["🕳️","Ручная чёрная дыра",1250]],[["⏳","Часы, управляющие временем",7625]],[["🌌","Собственная галактика",50000]]]];
 var PH=[["Ну… как в описании, да","Это точно не то, что на картинке","Доставка шла месяц ради этого?"],["Нормально, жить можно","Сойдёт, не отвалилось","Ого, даже включается"],["Вот это поворот!","Ожидание и реальность поменялись местами","Чат, вы это видели?!"],["Мама, я в телевизоре!","Всё, закрывайте магазин!","Я богат, чат, я богат!"],["Это не сон, чат, это миллионы!","Банк, я иду к вам!","Рекорд канала, поздравляйте меня!"]];
 var NA=["Тёмный","Быстрый","Сонный","Ленивый","Грозный","Хитрый","Весёлый","Мрачный","Рыжий","Шустрый","Вежливый","Дикий","Тихий","Огненный","Ледяной","Золотой","Железный","Пушистый","Дерзкий","Мудрый"],
 NB=["Кот","Волк","Енот","Дракон","Гусь","Пельмень","Ёжик","Бобёр","Пингвин","Лис","Медведь","Барсук","Тигр","Хомяк","Сурок","Орёл","Жираф","Утёнок","Ниндзя","Робот"],
@@ -72,129 +184,618 @@ MD=["это лучшая распаковка недели","такое толь
 EN=["и это факт","не обманывай нас","я всё записал","жму лайк","срочно в рекомендации","пиши ещё","жду продолжения","без обид","респект","клянусь","смех да и только","вот это жизнь","рассказывай дальше","так держать","мы в тебя верим","держи подписку"],
 EJ=["🔥","😂","💀","👏","🤯","😎","🙌","💎","🎉","🤔","😱","❤️"],
 SF=["Привет из Томска!","Смотрю с работы.","Мама зовёт ужинать.","Кот одобряет.","Батарея на 3%.","Чай остыл.","Пишу с телефона.","Завтра экзамен.","Сосед тоже смотрит.","Это уже третий раз.","Жена не верит.","Пиццу уже заказал."];
-var CNT=NA.length*NB.length*1000*OP.length*MD.length*EN.length*EJ.length*SF.length;
 function pk(a){return a[Math.floor(Math.random()*a.length)]}
-function cmt(it){return "👤 "+pk(NA)+"_"+pk(NB)+Math.floor(Math.random()*1000)+": "+(it?"про "+it.e+" "+it.n+" — ":"")+pk(OP)+" "+pk(MD)+", "+pk(EN)+". "+pk(SF)+" "+pk(EJ)}
-var UP=[["l","Кольцевая лампа","💡","+20% подписчиков за находку",1500],["m","Студийный микрофон","🎙️","+25% донатов",2500],["c","Камера 4K","🎥","+4% к цене продажи",4000],["d","Склад у дома","🚚","Доставка быстрее на 8%",3000],["a","Ассистент","🧑‍💼","Сам открывает посылки",8000]];
-var BZ=[["Ларёк с гаджетами","🏪",3e3],["Склад товаров","🏭",6e4],["Телеканал","📺",1.5e6],["Стриминг-платформа","📡",4e7],["Медиахолдинг","🏢",1.2e9],["Сеть маркетплейсов","🛒",5e11],["Орбитальный завод","🛰️",2e14]];
-var A=[["Первая распаковка",function(){return g.oc>0}],["100 распаковок",function(){return g.oc>=100}],["1000 распаковок",function(){return g.oc>=1000}],["Легендарная находка",function(){return g.br>=3}],["Мифический трофей",function(){return g.br>=4}],["Топ-блогер",function(){return lvl()>=6}],["Мировая звезда",function(){return lvl()>=14}],["Первый миллион ₽",function(){return g.m>=1e6}],["Миллиард ₽",function(){return g.m>=1e9}],["Триллион ₽",function(){return g.m>=1e12}],["Миллион подписчиков",function(){return g.s>=1e6}],["Миллиард подписчиков",function(){return g.s>=1e9}],["Улучшение на максимум",function(){return Object.keys(g.u).some(function(k){return g.u[k]>=10})}],["Империя: все бизнесы",function(){return g.bz.every(function(x){return x>0})}]];
+/* ===== Зрители: постоянный состав чата. У каждого свой ник, свой город и свой характер, один и тот же ник не пишет из разных городов ===== */
+/* [откуда, где] */
+var CT=[["Москвы","Москве"],["Санкт-Петербурга","Санкт-Петербурге"],["Новосибирска","Новосибирске"],["Екатеринбурга","Екатеринбурге"],["Казани","Казани"],["Нижнего Новгорода","Нижнем Новгороде"],["Челябинска","Челябинске"],["Самары","Самаре"],["Омска","Омске"],["Ростова-на-Дону","Ростове-на-Дону"],["Уфы","Уфе"],["Красноярска","Красноярске"],["Воронежа","Воронеже"],["Перми","Перми"],["Волгограда","Волгограде"],["Краснодара","Краснодаре"],["Саратова","Саратове"],["Тюмени","Тюмени"],["Тольятти","Тольятти"],["Ижевска","Ижевске"],["Барнаула","Барнауле"],["Ульяновска","Ульяновске"],["Иркутска","Иркутске"],["Хабаровска","Хабаровске"],["Владивостока","Владивостоке"],["Ярославля","Ярославле"],["Махачкалы","Махачкале"],["Томска","Томске"],["Оренбурга","Оренбурге"],["Кемерова","Кемерове"],["Новокузнецка","Новокузнецке"],["Рязани","Рязани"],["Астрахани","Астрахани"],["Набережных Челнов","Набережных Челнах"],["Пензы","Пензе"],["Липецка","Липецке"],["Кирова","Кирове"],["Чебоксар","Чебоксарах"],["Калининграда","Калининграде"],["Тулы","Туле"],["Курска","Курске"],["Севастополя","Севастополе"],["Сочи","Сочи"],["Ставрополя","Ставрополе"],["Улан-Удэ","Улан-Удэ"],["Твери","Твери"],["Магнитогорска","Магнитогорске"],["Иванова","Иванове"],["Брянска","Брянске"],["Белгорода","Белгороде"],["Сургута","Сургуте"],["Владимира","Владимире"],["Архангельска","Архангельске"],["Читы","Чите"],["Калуги","Калуге"],["Смоленска","Смоленске"],["Череповца","Череповце"],["Владикавказа","Владикавказе"],["Мурманска","Мурманске"],["Саранска","Саранске"],["Якутска","Якутске"],["Вологды","Вологде"],["Петрозаводска","Петрозаводске"],["Костромы","Костроме"],["Йошкар-Олы","Йошкар-Оле"],["Великого Новгорода","Великом Новгороде"],["Пскова","Пскове"],["Норильска","Норильске"],["Южно-Сахалинска","Южно-Сахалинске"],["Магадана","Магадане"],["Сыктывкара","Сыктывкаре"],["Грозного","Грозном"],["Нальчика","Нальчике"],["Элисты","Элисте"],["Абакана","Абакане"],["Горно-Алтайска","Горно-Алтайске"],["Нижневартовска","Нижневартовске"],["Тамбова","Тамбове"],["Орла","Орле"]];
+CT=CT.concat([["Сергиева Посада","Сергиевом Посаде"],["Суздаля","Суздале"],["Плёса","Плёсе"],["Углича","Угличе"],["Ростова Великого","Ростове Великом"],["Переславля-Залесского","Переславле-Залесском"],["Тутаева","Тутаеве"],["Рыбинска","Рыбинске"],["Кимр","Кимрах"],["Ржева","Ржеве"],["Торжка","Торжке"],["Бологого","Бологом"],["Валдая","Валдае"],["Боровичей","Боровичах"],["Старой Руссы","Старой Руссе"],["Гатчины","Гатчине"],["Выборга","Выборге"],["Сортавалы","Сортавале"],["Кондопоги","Кондопоге"],["Кандалакши","Кандалакше"],["Апатитов","Апатитах"],["Североморска","Североморске"],["Вельска","Вельске"],["Котласа","Котласе"],["Великого Устюга","Великом Устюге"],["Ухты","Ухте"],["Воркуты","Воркуте"],["Усинска","Усинске"],["Нарьян-Мара","Нарьян-Маре"],["Лабытнанги","Лабытнанги"],["Нового Уренгоя","Новом Уренгое"],["Ноябрьска","Ноябрьске"],["Надыма","Надыме"],["Ханты-Мансийска","Ханты-Мансийске"],["Нефтеюганска","Нефтеюганске"],["Тобольска","Тобольске"],["Ишима","Ишиме"],["Каменска-Уральского","Каменске-Уральском"],["Нижнего Тагила","Нижнем Тагиле"],["Кунгура","Кунгуре"],["Соликамска","Соликамске"],["Чайковского","Чайковском"],["Выксы","Выксе"],["Арзамаса","Арзамасе"],["Городца","Городце"],["Мурома","Муроме"],["Гусь-Хрустального","Гусь-Хрустальном"],["Касимова","Касимове"],["Скопина","Скопине"],["Ельца","Ельце"],["Задонска","Задонске"],["Борисоглебска","Борисоглебске"],["Россоши","Россоши"],["Старого Оскола","Старом Осколе"],["Губкина","Губкине"],["Новороссийска","Новороссийске"],["Анапы","Анапе"],["Геленджика","Геленджике"],["Тихорецка","Тихорецке"],["Армавира","Армавире"],["Кисловодска","Кисловодске"],["Пятигорска","Пятигорске"],["Ессентуков","Ессентуках"],["Железноводска","Железноводске"],["Дербента","Дербенте"],["Избербаша","Избербаше"],["Назрани","Назрани"],["Беслана","Беслане"],["Майкопа","Майкопе"],["Черкесска","Черкесске"],["Крымска","Крымске"],["Волгодонска","Волгодонске"],["Таганрога","Таганроге"],["Шахт","Шахтах"],["Новочеркасска","Новочеркасске"],["Азова","Азове"],["Салавата","Салавате"],["Стерлитамака","Стерлитамаке"],["Бугульмы","Бугульме"],["Елабуги","Елабуге"],["Чистополя","Чистополе"],["Мензелинска","Мензелинске"],["Сарапула","Сарапуле"],["Воткинска","Воткинске"],["Глазова","Глазове"],["Бора","Боре"],["Ейска","Ейске"],["Балаково","Балакове"],["Энгельса","Энгельсе"],["Вольска","Вольске"],["Камышина","Камышине"],["Михайловки","Михайловке"],["Урюпинска","Урюпинске"],["Ахтубинска","Ахтубинске"],["Знаменска","Знаменске"],["Орска","Орске"],["Бузулука","Бузулуке"],["Бугуруслана","Бугуруслане"],["Кудымкара","Кудымкаре"],["Березников","Березниках"],["Миасса","Миассе"],["Златоуста","Златоусте"],["Троицка","Троицке"],["Кургана","Кургане"],["Шадринска","Шадринске"],["Рубцовска","Рубцовске"],["Бийска","Бийске"],["Славгорода","Славгороде"],["Заринска","Заринске"],["Юрги","Юрге"],["Анжеро-Судженска","Анжеро-Судженске"],["Прокопьевска","Прокопьевске"],["Мариинска","Мариинске"],["Северска","Северске"],["Колпашева","Колпашеве"],["Ачинска","Ачинске"],["Канска","Канске"],["Минусинска","Минусинске"],["Шушенского","Шушенском"],["Дивногорска","Дивногорске"],["Железногорска","Железногорске"],["Лесосибирска","Лесосибирске"],["Братска","Братске"],["Ангарска","Ангарске"],["Усть-Илимска","Усть-Илимске"],["Слюдянки","Слюдянке"],["Северобайкальска","Северобайкальске"],["Нерюнгри","Нерюнгри"],["Мирного","Мирном"],["Ленска","Ленске"],["Анадыря","Анадыре"],["Петропавловска-Камчатского","Петропавловске-Камчатском"],["Елизова","Елизове"],["Находки","Находке"],["Уссурийска","Уссурийске"],["Артёма","Артёме"],["Арсеньева","Арсеньеве"],["Спасска-Дальнего","Спасске-Дальнем"],["Комсомольска-на-Амуре","Комсомольске-на-Амуре"],["Амурска","Амурске"],["Благовещенска","Благовещенске"],["Свободного","Свободном"],["Белогорска","Белогорске"],["Биробиджана","Биробиджане"],["Охотска","Охотске"],["Невельска","Невельске"],["Корсакова","Корсакове"],["Светлогорска","Светлогорске"],["Зеленоградска","Зеленоградске"],["Балтийска","Балтийске"],["Советска","Советске"],["Гусева","Гусеве"],["Луги","Луге"],["Тихвина","Тихвине"],["Киришей","Киришах"],["Печор","Печорах"],["Великих Лук","Великих Луках"],["Вязьмы","Вязьме"],["Ярцева","Ярцеве"],["Десногорска","Десногорске"],["Клинцов","Клинцах"],["Карачева","Карачеве"],["Ливен","Ливнах"],["Мценска","Мценске"],["Алексина","Алексине"],["Ефремова","Ефремове"],["Богородицка","Богородицке"],["Козельска","Козельске"],["Тарусы","Тарусе"],["Обнинска","Обнинске"],["Дубны","Дубне"],["Королёва","Королёве"],["Звенигорода","Звенигороде"],["Серпухова","Серпухове"],["Коломны","Коломне"],["Зарайска","Зарайске"],["Егорьевска","Егорьевске"],["Орехова-Зуева","Орехове-Зуеве"],["Павловского Посада","Павловском Посаде"],["Каширы","Кашире"],["Можайска","Можайске"],["Волоколамска","Волоколамске"],["Красногорска","Красногорске"],["Химок","Химках"],["Мытищ","Мытищах"],["Одинцова","Одинцове"],["Подольска","Подольске"],["Кинешмы","Кинешме"],["Красной Поляны","Красной Поляне"],["Домбая","Домбае"],["Архыза","Архызе"],["Листвянки","Листвянке"],["Байкальска","Байкальске"],["Териберки","Териберке"],["Дивеева","Дивееве"],["Кижей","Кижах"],["Ферапонтова","Ферапонтове"],["Мышкина","Мышкине"],["Кириллова","Кириллове"],["Пушкинских Гор","Пушкинских Горах"],["Ясной Поляны","Ясной Поляне"],["Угловки","Угловке"]]);
+/* каждый зритель при создании получает один шаблон приветствия и держится за него */
+var GR=["Привет из {g}!","Смотрю из {g}.","Пишу из {g}, всем привет.","Привет всем из {g}!","Передаю привет из {g}!","Сижу в {p}, смотрю стрим.","Живу в {p}, у нас тоже ждут новую коробку.","Привет, чат! Это {g}.","Из {g} с любовью.","Мы тут в {p} все за тебя!","Заглянул из {g} на огонёк.","Привет из {g}, не забывайте про скотч!"];
+/* характеры: 0 фанат, 1 шутник, 2 скептик, 3 уютный зритель */
+var STY=[["Лучший стрим на платформе!","Не отвлекаюсь ни на секунду.","Подписка оформлена, колокольчик включён.","Ты растёшь на глазах!","Каждый день жду твой эфир.","Вот за такое и люблю этот канал.","Репостнул друзьям, пусть тоже смотрят.","Давай побольше таких коробок!","Ты лучший, так держать!","Досмотрю до конца, как всегда.","Этот канал поднимает настроение.","Рекомендую всем знакомым.","Ради таких стримов и живу."],
+["Если коробка пустая, это тоже контент.","Скотч сильнее всех нас.","Мне бы посылку, я тоже хочу разочароваться.","Нож для скотча тут главный герой.","Кошелёк плачет, а я смотрю.","Ставлю на то, что внутри опять носок.","А если внутри будет кот?","Сейчас бы посылку из будущего.","Пельмени остыли, но стрим важнее.","Мама спрашивает про уроки, а я тут.","Говорят, коробки открывают с чувством. Вижу.","Эта посылка точно из параллельной вселенной.","Если что, я тут вообще по работе."],
+["Подозрительно удачно выпало.","Не верю, но досмотрю.","Покажи накладную, потом поговорим.","Интересно, сколько эта коробка стоила на самом деле.","Что-то мне не нравится этот ракурс.","Окей, допустим. Жду следующую.","Спорим, внутри опять хлам?","Вижу монтаж, но всё равно смотрю.","Цены у них, конечно, космос.","Докажи, что это не постановка.","Выглядит дороже, чем есть.","Я бы проверил подлинность."],
+["Налил чай, устроился поудобнее.","Самый уютный стрим вечера.","Под такой эфир хорошо отдыхать.","Плед, чай, распаковка — идеальный набор.","Смотрю в наушниках, никому не мешаю.","Фоном включил, а залип.","Отдыхаю душой, спасибо.","Хорошо тут у вас, тихо и спокойно.","Включил на кухне, теперь все домашние смотрят.","Лучший способ закончить день."]];
+/* реакции на выпавший предмет по редкости (индекс 5 — секрет) */
+var IR=[["{e} {n}? Серьёзно?","Ну… {n}. Бывает.","Ожидал большего от этой коробки: {n}.","{n} — зато честно.","Это хлам, но хлам с характером: {n}.","{e} {n}. Продавай и не мучайся.","Опять мимо, {n} не спасёт.","Ну хоть {n} не сломан."],
+["Нормальная вещь: {e} {n}.","{n} — пригодится в хозяйстве.","Неплохо для такой коробки: {n}.","О, {n}! Сойдёт.","{e} {n} — крепкий середнячок.","С такой находкой можно жить: {n}.","Приятно, {n} — это не хлам.","{n}? Нормально, беру."],
+["Редкость! {e} {n}, поздравляю!","{n} — вот это уже интересно.","О, {n}! Это достойно.","Растёт уровень, растёт {n}.","{e} {n} — отличный улов.","Вот так и надо, {n}!","{n} — повод для гордости.","Хороший стрим, раз выпал {n}."],
+["ЛЕГЕНДА!!! {e} {n}!","Чат, держите меня! {n}!","{n} — запомним этот день!","Не может быть, {n}!","{e} {n} — вот это поворот!","Ради таких моментов и смотрим: {n}!","{n}!!! Я прыгаю на кровати!","Легендарно! {e} {n} выпал."],
+["МИФ! {e} {n}! Я не верю глазам!","{n}… просто нет слов.","Это запишут в историю: {n}!","{e} {n} — рекорд канала!","Мифическая находка: {n}!","Скриншот! Срочно скриншот! {n}!","Только что вырос рейтинг канала: {n}!","{n}!!! Лучший день недели!"],
+["СЕКРЕТ?! {e} {n} — такое впервые вижу!","Ставь на полку, это не продают! {n}","{e} {n} — коллекционный секрет!","Не продавай {n}, он особенный!","Такой секрет выпадает раз в вечность: {n}!","{n}, сохрани навсегда!"]];
+var TMD={"Утро":["Доброе утро! Кто уже тут?","С утра пораньше за коробками — вот это дисциплина.","Утренний стрим, самое то под кофе.","Начинаем день с распаковки."],"День":["Обеденный стрим, самое то.","В перерыве зашёл на пять минут.","Днём тут тоже людно.","Пока обед, смотрю тебя."],"Вечер":["Вечерний прайм-тайм!","После работы лучший отдых.","Вечером тут самый народ.","Вот теперь можно расслабиться."],"Ночь":["Не спится, зашёл на огонёк.","Ночные зрители, поднимите руки.","Ночью коробки вскрывать — самое то.","Тихо, ночь, только мы и посылки."]};
+var NMT=["{me}, не останавливайся!","{me}, ты сегодня в ударе!","{me}, покажи крупным планом!","{me}, это надо вырезать в клипы.","{me}, держись, мы с тобой.","{me}, давай следующую!","{me}, что там дальше?","{me}, спасибо за стрим."];
+function sr(a){return function(){a|=0;a=a+1831565813|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+var VW=(function(){var r=sr(20261),pairs=[],i,j,x;for(i=0;i<NA.length;i++)for(j=0;j<NB.length;j++)pairs.push([i,j]);
+for(i=pairs.length-1;i>0;i--){j=Math.floor(r()*(i+1));x=pairs[i];pairs[i]=pairs[j];pairs[j]=x}
+var cs=CT.map(function(_,k){return k});for(i=cs.length-1;i>0;i--){j=Math.floor(r()*(i+1));x=cs[i];cs[i]=cs[j];cs[j]=x}
+var out=[];for(i=0;i<333;i++){var p=pairs[i],n=NA[p[0]]+"_"+NB[p[1]],q=r();if(q<.3)n+=Math.floor(r()*100);else if(q<.5)n+="_"+(1985+Math.floor(r()*35));out.push({n:n,c:CT[cs[i%CT.length]],s:Math.floor(r()*4),t:Math.floor(r()*GR.length),l:0})}return out})();
+var VR=[],RC=[];
+function vw(){var n=VW.length,k,c=0;do{k=Math.floor(Math.pow(Math.random(),1.5)*n);c++}while(VR.indexOf(k)>=0&&c<15);VR.push(k);if(VR.length>14)VR.shift();return VW[k]}
+function vnm(){return vw().n}
+function greet(v){v.l=Date.now();return GR[v.t].replace("{g}",v.c[0]).replace("{p}",v.c[1])}
+function fresh(f){var s,i=0;do{s=f();i++}while(RC.indexOf(s.t)>=0&&i<12);RC.push(s.t);if(RC.length>50)RC.shift();return s}
+function cmtT(v,it){var r=Math.random(),ej=Math.random()<.6?" "+pk(EJ):"",x;if(!it&&trip()&&Math.random()<.75){var tp=tripT(v);if(tp)return tp}
+if(it){x=pk(IR[it.sec?5:it.r]).replace(/\{n\}/g,it.n).replace(/\{e\}/g,it.e);if(Math.random()<.3)x+=" "+pk(STY[v.s]);return x+ej}
+if(r<.26&&Date.now()-v.l>24e4)return greet(v)+(Math.random()<.35?" "+pk(STY[v.s]):"")+ej;
+if(r<.35)return pk(TMD[period().n])+ej;
+if(r<.44){var d=["У тебя уже "+fm(g.s)+" подписчиков, красавчик!","Статус «"+LN[lvl()]+"» тебе очень идёт.","На счету "+fm(g.m)+" ₽, не потрать всё на скотч."];if(lvl()<19)d.push("До уровня «"+LN[lvl()+1]+"» уже недалеко.");if(g.oc>0)d.push("Уже "+g.oc+" распаковок за плечами, это сила!");return pk(d)+ej}
+if(r<.54&&g.name)return pk(NMT).replace("{me}",me())+ej;
+if(r<.6&&window.rig&&g.own&&LI)return pk(["как тебе живётся? Вижу: "+home().n,"стрим с устройства «"+rig().n+"» — "+RQ[rig().id],"покажи, что за фон: "+home().e+" "+home().n])+ej;
+if(r<.72)return pk(OP)+" "+pk(MD)+", "+pk(EN)+"."+ej;
+return pk(STY[v.s])+ej}
+/* ===== Комментарии на выездных стримах: зависят от места (тип выезда), транспорта, поездки и устройства, с которого идёт эфир ===== */
+/* по типам выезда: 0 улица, 1 машина, 2 дом на колёсах, 3 влог из поездки, 4 яхта, 5 орбита */
+var TSC=[["Ветер в микрофон, слышно как гудит!","Прохожие оглядываются, ха!","Это же двор у метро? Узнаю!","Осторожнее, там лужа!","Голуби тоже подписались.","Шумно, но атмосферно.","Скамейка в кадре, уютно.","Не споткнись о бордюр!","Какая погода у тебя там?","Уличный эфир — самый живой."],
+["Следи за дорогой, не за чатом!","Не отвлекайся за рулём, мы подождём!","Дорожные пробки — лучший контент.","Звук мотора слышно, огонь!","Красиво едешь!","Куда направляемся?","Пристегнись, друг!","Музыку в машине включи погромче!","Светофор красный, можно и за чат глянуть.","Дорога сама рассказывает историю."],
+["Где ночуем сегодня?","Дом на колёсах — вот это свобода!","Покажи кухню в фургоне!","Какой маршрут на сегодня?","Привал у озера?","Чай в дороге вкуснее всего.","Спальное место в кадр!","Бензина хватит до следующей остановки?","Вот это дорожная романтика.","Что готовишь на плитке в дороге?"],
+[],
+["Яхта — вот это размах!","Шампанское за борт не бросай.","Волны, закат и стрим — мечта.","Капитан, курс на звёзды!","Тебя не укачивает?","Чайки уже в чате?","Покажи палубу крупным планом!","Какая тут глубина?","Море как на открытке.","Паруса бы ещё, для красоты."],
+["Земля видна? Покажи Россию!","Невесомость — ничего не падает!","Сигнал с орбиты, а задержка почти ноль!","Тебя слышно из космоса!","Передавай привет МКС!","Звёзды как в планетарии.","Покажи рассвет за иллюминатором!","Как там с гравитацией?","Вот это стрим, выше некуда.","Земля такая маленькая оттуда!"]];
+var TTR={v1:["Комары тебя тоже подписались?","Костёр в кадр!","Палатка не промокла?","Тушёнка на костре — лучший ужин.","Рюкзак не тяжёлый?","Ночёвка в палатке — это сила!"],v2:["Море шумит прямо в чате.","Кукуруза за мной!","Пляж как в рекламе.","Не обгори, береги спину!","Чайки у моря воруют еду, береги пакет.","Мороженое на пляже — святое."],v3:["Какая страна сегодня?","Эйфелева башня на фоне, класс!","Привези магнитик!","Кофе в Европе вкуснее, да?","Какой по счёту город?","Сто влогов — не меньше!"],v4:["Акихабара, неон везде!","Привези мне что-нибудь аниме.","Рамен в кадр!","Токио ночью — просто сказка.","Покажи автомат с едой!","Супер, снова распаковка из Японии?"],v5:["Пингвины подписались!","Тебе не холодно?!","Лёд и тишина, красота.","Шапку надень, не простудись!","Белый медведь не появлялся? А, это же Антарктида.","Вот это экспедиция!"],v6:["Глубина кошмарная, но красиво!","Рыбы в кадре, огонь!","Только не всплывай без предупреждения!","Тут давление сильное, держись!","Что это там светится?","Стрим со дна океана — рекорд!"]};
+var TCR={c4:["Классика, Веста не подведёт!","Lada Vesta — отечественное, надёжное!"],c5:["Надёжная Камри, вечная машина.","Тойота — она и в Африке тойота."],c6:["Автопилот включи, расслабься!","Разгон до сотни за две секунды в эфире?!","Электричка, тишина — красота."],c8:["Кубик гудит, слышно даже в чате!","Гелик — это сила."],c9:["Звук оппозитника — это музыка!","Порш разгоняется быстрее, чем мой интернет."],c10:["Тишина в салоне как в соборе.","Роллс-Ройс, вот это эфир!"],c11:["Бугатти в кадре, это уже искусство!","Скорость как у самолёта, сиди крепче!"]};
+var TCO=[["Будешь в {p} — заходи в гости!","Из {g} видно, как ты стримишь, привет!","Будешь ехать мимо {g} — заезжай на чай!"],["Будешь проезжать мимо {g} — заезжай на чай!","Из {g} мы тебе машем!","Будешь в {p} — найдёшь здесь друзей!"],["Будешь проезжать мимо {g} — заезжай на чай!","Из {g} ждём тебя в гости!","В {p} для тебя есть стоянка, приезжай!"],["У нас в {p} тоже красиво, приезжай после поездки!","Из {g} с интересом смотрю твой влог.","В {p} тоже есть что показать, ждём!"],["Из {g} завидуем белой завистью!","Живу в {p}, а ты на яхте, вот это жизнь.","Из {g} машем яхте!"],["Из {g} машем рукой в небо!","Из {g} видим тебя — это не шутка?","Живу в {p}, смотрю на небо, ищу тебя."]];
+var TDV=[["«{d}» на выезде — самое то.","Картинка {q}, для улицы вполне.","Держи телефон крепче, а то выскользнет!","С телефона, а эфир стабильный."],["Игровой ноутбук на выезде — серьёзно!","Ноутбук не перегрелся? Береги батарею.","{q} с ноутбука, респект.","Ноутбук в рюкзаке — вот это техника."],["А системный блок ты в рюкзаке несёшь?","«{d}» на выезде — это длинный удлинитель, да?","Монитор тоже с собой? Сильно.","Куда ты подключил «{d}»?"]];
+var TDS={t0:["Старый телефон, а стримит как герой!","Экран треснутый, но эфир идёт!"],t2:["Флагманский iPhone — картинка шикарная, {q}!"],p8:["Квантовый компьютер в дороге — смелый ход!"],p1:["Офисный старичок на выезде? Это подвиг."]};
+function dcls(id){return id.charAt(0)=="t"?0:id=="p3"?1:2}
+function tcar(){var o=["c11","c10","c9","c8","c6","c5","c4"],i;for(i=0;i<o.length;i++)if(has(o[i]))return LI[o[i]];return null}
+function ttrip(){var a=[],i;for(i=1;i<=6;i++)if(has("v"+i))a.push("v"+i);return a.length?pk(a):null}
+function tripT(v){var tr=trip();if(!tr)return null;var i=tr.i,r=rig(),q=RQ[r.id]||"",ej=Math.random()<.5?" "+pk(EJ):"",x=Math.random(),c=v.c,s;
+function fill(z){return z.replace(/\{d\}/g,r.n).replace(/\{q\}/g,q).replace(/\{g\}/g,c[0]).replace(/\{p\}/g,c[1])}
+if(x<.2){var d=TDV[dcls(r.id)].slice(),ds=TDS[r.id];if(ds&&Math.random()<.5)d=ds;return fill(pk(d))+ej}
+if(x<.35)return fill(pk(TCO[i]))+ej;
+if(i==1){var car=tcar();if(car&&Math.random()<.45)return fill(pk(TCR[car.id]||["«"+car.n+"» — отличный выбор!"]))+ej}
+if(i==3){var vt=ttrip();if(vt)return fill(pk(TTR[vt]))+ej}
+s=TSC[i];return fill(pk(s&&s.length?s:TSC[0]))+ej}
+function cmt(it,tp){var o=fresh(function(){var v=vw(),z=tp&&trip()?tripT(v):null;return{v:v,t:z||cmtT(v,it)}});return"👤 "+o.v.n+": "+o.t}
+/* секрет каждой коробки (по порядку коробок): выпадает только из неё */
+var SC=[["💌","Письмо без обратного адреса"],["🧸","Мишка с запиской внутри"],["💾","Дискета с неизданной игрой"],["🪆","Матрёшка с тайником"],["🎫","Билет на закрытую вечеринку"],["🏺","Позолоченная амфора"],["👽","Сувенир от пришельца"],["🐈‍⬛","Кот Шрёдингера"],["☄️","Осколок кометы"],["🗺️","Карта клада с крестиком"],["⚓","Якорь пропавшего судна"],["🧭","Компас капитана"],["🗝️","Ключ от неизвестной двери"],["📜","Завещание миллиардера"],["🔴","Красная кнопка"],["🌐","Золотой глобус"],["✨","Искра Большого взрыва"]];
+var SCH=.001,SCV=10,SCB=.03; /* шанс секрета, цена в стоимостях коробки, бонус к доходу за каждый */
+function nsec(){return Object.keys(g.sec||{}).length}
+var UP=[["l","Кольцевая лампа","💡","+20% подписчиков за находку",1500],["m","Студийный микрофон","🎙️","+25% донатов",2500],["c","Камера 4K","🎥","+1,5% к цене продажи",4000],["d","Склад у дома","🚚","Доставка быстрее на 4%",3000],["a","Ассистент","🧑‍💼","Сам открывает посылки",8000]];
+var BZ=[["Ларёк с гаджетами","🏪",3e3],["Склад товаров","🏭",6e4],["Телеканал","📺",1.5e6],["Стриминг-платформа","📡",4e7],["Медиахолдинг","🏢",1.2e9],["Сеть маркетплейсов","🛒",5e11],["Орбитальный завод","🛰️",2e14]];var PB=[300,320,350,400,450,520,620];
+/* [название, условие, раздел]. Полученное достижение остаётся навсегда */
+var ACB=.01,A=[
+["Первая распаковка",function(){return g.oc>0},"Распаковки"],
+["10 распаковок",function(){return g.oc>=10},"Распаковки"],
+["100 распаковок",function(){return g.oc>=100},"Распаковки"],
+["500 распаковок",function(){return g.oc>=500},"Распаковки"],
+["1000 распаковок",function(){return g.oc>=1000},"Распаковки"],
+["5000 распаковок",function(){return g.oc>=5000},"Распаковки"],
+["Легендарная находка",function(){return g.br>=3},"Распаковки"],
+["Мифический трофей",function(){return g.br>=4},"Распаковки"],
+["Первый секрет",function(){return nsec()>=1},"Альбом и секреты"],
+["5 секретов",function(){return nsec()>=5},"Альбом и секреты"],
+["10 секретов",function(){return nsec()>=10},"Альбом и секреты"],
+["Все секреты",function(){return nsec()>=SC.length},"Альбом и секреты"],
+["Первая полная коробка",function(){return nsets()>=1},"Альбом и секреты"],
+["5 полных коробок",function(){return nsets()>=5},"Альбом и секреты"],
+["10 полных коробок",function(){return nsets()>=10},"Альбом и секреты"],
+["Альбом собран целиком",function(){return nsets()>=BI.length&&nsec()>=SC.length},"Альбом и секреты"],
+["Кот Шрёдингера найден",function(){return !!(g.sec||{})[7]},"Альбом и секреты"],
+["Топ-блогер",function(){return lvl()>=6},"Слава"],
+["Мировая звезда",function(){return lvl()>=14},"Слава"],
+["Владыка эфира",function(){return lvl()>=19},"Слава"],
+["Тысяча подписчиков",function(){return g.s>=1e3},"Слава"],
+["Миллион подписчиков",function(){return g.s>=1e6},"Слава"],
+["Миллиард подписчиков",function(){return g.s>=1e9},"Слава"],
+["Подписались все",function(){return g.s>=CAP-.5},"Слава"],
+["Обойти всех в рейтинге",function(){return g.s>Math.max.apply(null,g.rv)},"Слава"],
+["Первый миллион ₽",function(){return g.m>=1e6},"Деньги и бизнес"],
+["Миллиард ₽",function(){return g.m>=1e9},"Деньги и бизнес"],
+["Триллион ₽",function(){return g.m>=1e12},"Деньги и бизнес"],
+["Квадриллион ₽",function(){return g.m>=1e15},"Деньги и бизнес"],
+["Свой первый ларёк",function(){return g.bz[0]>0},"Деньги и бизнес"],
+["Империя: все бизнесы",function(){return g.bz.every(function(x){return x>0})},"Деньги и бизнес"],
+["50 ларьков",function(){return g.bz[0]>=50},"Деньги и бизнес"],
+["Первое задание подписчика",function(){return cnt("q")>=1},"Дела на стриме"],
+["25 заданий",function(){return cnt("q")>=25},"Дела на стриме"],
+["Первая коллаборация",function(){return cnt("c")>=1},"Дела на стриме"],
+["Звёздный гость",function(){return cnt("star")>=1},"Дела на стриме"],
+["Первый выезд",function(){return cnt("go")>=1},"Дела на стриме"],
+["Золотые руки: 10 ремонтов",function(){return cnt("fix")>=10},"Дела на стриме"],
+["Всякое бывает: ремонт не удался",function(){return cnt("fail")>=1},"Дела на стриме"],
+["Обманутый обманщик: продать подделку",function(){return cnt("fake")>=1},"Дела на стриме"],
+["Ночной охотник: 10 ночных рейсов",function(){return cnt("night")>=10},"Дела на стриме"],
+["Серия бонусов: 7 дней",function(){return g.sk>=7},"Дела на стриме"],
+["20 дней подработки",function(){return g.wk>=20},"Дела на стриме"],
+["Съехать от родителей",function(){return hn()>=1},"Жизнь"],
+["Своя крыша: вилла",function(){return hn()>=7},"Жизнь"],
+["База на Луне",function(){return !!has("h10")},"Жизнь"],
+["Автопарк: 5 машин",function(){return L.car.filter(function(o){return has(o.id)}).length>=5},"Жизнь"],
+["Первый питомец",function(){return L.pet.some(function(o){return has(o.id)})},"Жизнь"],
+["Зоопарк: все питомцы",function(){return L.pet.every(function(o){return has(o.id)})},"Жизнь"],
+["Геймер: все приставки",function(){return L.con.every(function(o){return has(o.id)})},"Жизнь"],
+["Квантовый стример",function(){return !!has("p8")},"Жизнь"],
+["Выше неба: личная ракета",function(){return !!has("c16")},"Жизнь"],
+["Улучшение на максимум",function(){return Object.keys(g.u).some(function(k){return g.u[k]>=10})},"Студия и карьера"],
+["Студия мечты: всё на максимум",function(){return Object.keys(g.u).every(function(k){return g.u[k]>=10})},"Студия и карьера"],
+["Прощай, мамин ковёр",function(){return g.th>0},"Студия и карьера"],
+["Дизайнер: 8 цветов",function(){return g.tu.length>=8},"Студия и карьера"],
+["Вся палитра",function(){return g.tu.length>=TM.length},"Студия и карьера"],
+["Новая карьера",function(){return g.pr>=1},"Студия и карьера"],
+["Три карьеры",function(){return g.pr>=3},"Студия и карьера"]];
+function cnt(k){return(g.n||{})[k]||0}
+function inb(k){g.n=g.n||{};g.n[k]=(g.n[k]||0)+1}
+function got(a){return!!(g.ach||{})[a[0]]}
+function achk(quiet){g.ach=g.ach||{};var f=[];A.forEach(function(a){if(!got(a)&&a[1]()){g.ach[a[0]]=1;f.push(a[0])}});if(f.length&&!quiet)toast("🏅 "+(f.length>1?"Новых достижений: "+f.length:"Достижение: "+f[0]))}
 var QN=["Вася_2007","Lyudmila88","КотоПёс","Ден4ик","ТётяЗина","Макс_Гик"];
-var g={m:500,s:0,inv:[],ord:[],mk:1,id:0,oc:0,br:0,won:0,ac:0,st:0,dy:0,wk:0,ld:"",la:0,pt:0,col:{},sp:0,pr:0,bu:null,cb:{},sk:0,dl:"",sg:{n:5,d:0},rv:[50,2000,8e4,3e6,2e8],th:0,tu:[0],u:{l:0,m:0,c:0,d:0,a:0},bz:[0,0,0,0,0,0,0],q:null},T="shop",cur=null,ch=[];
-try{var sv=localStorage.getItem("unbox2");if(sv)g=Object.assign(g,JSON.parse(sv))}catch(e){}
+var g={m:500,s:0,inv:[],ord:[],mk:1,id:0,oc:0,br:0,won:0,ac:0,st:0,dy:0,wk:0,ld:"",la:0,pt:0,col:{},sp:0,pr:0,bu:null,cb:{},sk:0,dl:"",sg:{n:5,d:0},rv:[50,2000,8e4,3e6,2e8],th:0,tu:[0],own:{},u:{l:0,m:0,c:0,d:0,a:0},bz:[0,0,0,0,0,0,0],q:null},T="life",cur=null,ch=[];
+/* ОБЩИЙ СБРОС: чтобы все игроки начали заново, поменяй номер (2, 3, 4...) и раздай новый файл */
+var SEASON="2",wiped=0;try{if(localStorage.getItem("unbox2_season")!==SEASON){wiped=localStorage.getItem("unbox2")?1:0;localStorage.removeItem("unbox2");localStorage.setItem("unbox2_season",SEASON)}}catch(e){}
+var DF=JSON.parse(JSON.stringify(g)),pd=0,rp=0,sf=0;try{var sv=localStorage.getItem("unbox2");if(sv)g=Object.assign(g,JSON.parse(sv))}catch(e){}
+g.u=Object.assign({},DF.u,g.u);g.sg=Object.assign({},DF.sg,g.sg);g.cb=g.cb||{};g.own=g.own||{};g.col=g.col||{};while(g.bz.length<7)g.bz.push(0);while(g.rv.length<5)g.rv.push(DF.rv[g.rv.length]);if(!g.tu||!g.tu.length)g.tu=[0];
 var $=function(i){return document.getElementById(i)};
-function save(){if(window.dead)return;try{localStorage.setItem("unbox2",JSON.stringify(g))}catch(e){}}
+function save(){if(window.dead)return;try{localStorage.setItem("unbox2",JSON.stringify(g));sf=0}catch(e){if(!sf){sf=1;toast("⚠️ Не удаётся сохранить прогресс: память браузера переполнена")}}}
+function trimInv(){while(g.inv.length>500){var j=-1,mv=1/0;g.inv.forEach(function(x,i){if(!x.pin){var v=val(x);if(v<mv){mv=v;j=i}}});if(j<0)return;g.m+=mv;g.inv.splice(j,1);if(!trimInv.n||Date.now()-trimInv.n>5000){trimInv.n=Date.now();toast("Склад полон: самый дешёвый предмет продан автоматически")}}}
 function toast(t){var e=$("tt");e.textContent=t;e.style.display="block";clearTimeout(toast.h);toast.h=setTimeout(function(){e.style.display="none"},2600)}
-function fm(n){n=Math.round(n);if(n<1e6)return n.toLocaleString("ru-RU");var U=[[1e15,"квадр."],[1e12,"трлн"],[1e9,"млрд"],[1e6,"млн"]];for(var i=0;i<4;i++)if(n>=U[i][0]){var v=n/U[i][0];return v.toFixed(v<10?2:1).replace(".",",")+" "+U[i][1]}}
+function fm(n){n=Math.round(n)||0;if(n<1e6)return n.toLocaleString("ru-RU");var U=[[1e15,"квадр."],[1e12,"трлн"],[1e9,"млрд"],[1e6,"млн"]];for(var i=0;i<4;i++)if(n>=U[i][0]){var v=n/U[i][0];return v.toFixed(v<10?2:1).replace(".",",")+" "+U[i][1]}}
 function lvl(){var l=0;for(var i=0;i<20;i++)if(g.s>=TH[i])l=i;return l}
-function am(){return(1+.02*A.filter(function(a){return a[1]()}).length+.05*nsets())*pm()}
-function inc(){var s=0;BZ.forEach(function(b,i){s+=b[2]/300*g.bz[i]});return s*am()}
+function am(){return(1+ACB*A.filter(got).length+.05*nsets()+SCB*nsec())*pm()*lm()}
+function inc(){var s=0;BZ.forEach(function(b,i){s+=b[2]/PB[i]*g.bz[i]});return s*am()*(g.perk=="boss"?1.07:1)}
 function bp(t){return t==0?99:t==1?299:Math.round(99*Math.pow(8,t-1))}
-function dt(t){return Math.round((4000+t*1500)*(1-.08*g.u.d))}
-function price(x){var v=x.p*g.mk*(1+.04*g.u.c);if(x.bk)v*=.5;if(g.bu&&g.bu.r==x.r&&g.bu.t>Date.now())v*=2;return Math.max(1,Math.round(v))}
+function price(x){var v=x.p*g.mk*(1+.015*g.u.c)*(g.perk=="trade"?1.07:1);if(x.bk)v*=.5;if(g.bu&&g.bu.r==x.r&&g.bu.t>Date.now())v*=2;return Math.max(1,Math.round(v))}
 function roll(){var r=Math.random()*100,q=0,i;for(i=0;i<5;i++){q+=W[i];if(r<q)break}return Math.min(i,4)}
 function speak(t){try{var u=new SpeechSynthesisUtterance(t);u.lang="ru-RU";speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
 function beep(r){try{var a=new (window.AudioContext||window.webkitAudioContext)(),t=a.currentTime;[[200,260],[300,400],[400,520,660],[500,660,880,1100],[600,800,1000,1300,1600]][r].forEach(function(f,i){var o=a.createOscillator(),v=a.createGain();o.frequency.value=f;o.type="square";v.gain.value=.08;o.connect(v);v.connect(a.destination);o.start(t+i*.1);o.stop(t+i*.1+.12)})}catch(e){}}
 function confetti(){for(var i=0;i<28;i++){var s=document.createElement("span");s.className="cf";s.textContent=["🎉","✨","💰","🎊"][i%4];s.style.left=Math.random()*95+"%";s.style.animationDelay=Math.random()*.6+"s";document.body.appendChild(s);setTimeout(function(x){x.remove()},3000,s)}}
 function chat(n,it){for(var i=0;i<n;i++)ch.push(cmt(i==n-1?it:null));ch=ch.slice(-100);g.c2=ch}
-function grant(k){var r=roll(),a=I[r],b=a[Math.floor(Math.random()*a.length)],it={id:++g.id,r:r,e:b[0],n:b[1],p:Math.max(1,Math.round(b[2]*.185*bp(k)/99))};
-if(r>=2&&Math.random()<.12)it.f=1;if(r>=1&&Math.random()<.1)it.bk=1;g.col[b[1]]=(g.col[b[1]]||0)+1;g.sg.d++;sgChk();g.inv.push(it);g.oc++;if(r>g.br)g.br=r;
-var gain=Math.max(1,Math.round(SUB[r]*(1+.2*g.u.l)*(1+k*.3)*(1+g.s/200)*(1-.9*g.s/CAP)*pm()));gain=Math.min(gain,CAP-g.s);g.s+=gain;it.g=gain;
-qp("o",1);if(r>=2)qp("f",1);chat(3,it);return it}
-function buy(k,n){var c=bq(k)*n;if(g.m<c||lvl()<k)return;g.m-=c;for(var i=0;i<n;i++)g.ord.push({k:k,at:Date.now()+dt(k)});save();toast("Заказано: "+n+" шт. Ждите доставку");render()}
-function quick(lim,silent){var n=0,best=-1,gs=0;for(var i=0;i<g.ord.length&&n<lim;){if(g.ord[i].at<=Date.now()){var it=grant(g.ord[i].k);g.ord.splice(i,1);n++;gs+=it.g;if(it.r>best)best=it.r}else i++}
-if(n){if(!silent){toast("Открыто: "+n+" · +"+fm(gs)+" подп. · лучшее: "+RN[best]);beep(best);if(best>=3){speak(PH[best][0]);confetti()}}win();save();render()}}
-function openBox(i){var o=g.ord[i];if(!o||o.at>Date.now())return;cur={i:i,t:0,k:o.k};showBox()}
+function grant(k,lk){var r=roll();if(lk)r=Math.max(r,roll());var a=BI[k][r],b=a[Math.floor(Math.random()*a.length)],it={id:++g.id,r:r,e:b[0],n:b[1],p:Math.max(1,Math.round(b[2]*.16*bp(k)/99)),k:k};
+g.sec=g.sec||{};g.bc=g.bc||{};if(Math.random()<(lk?2*SCH:SCH)*(g.perk=="luck"?1.5:1)){r=4;it={id:it.id,r:4,e:SC[k][0],n:SC[k][1],p:bp(k)*SCV,k:k,sec:1,pin:true};g.sec[k]=(g.sec[k]||0)+1}else{g.col[b[1]]=(g.col[b[1]]||0)+1;g.bc[k]=g.bc[k]||{};g.bc[k][b[1]]=(g.bc[k][b[1]]||0)+1}
+if(!it.sec){if(r>=2&&Math.random()<.12)it.f=1;if(it.f||(r>=2&&Math.random()<.25))it.q=1;if(r>=1&&Math.random()<.1)it.bk=1}
+if(k>=Math.floor(lvl()/2)){g.sg.d++;sgChk()}g.inv.push(it);trimInv();g.oc++;if(r>g.br)g.br=r;
+var gain=Math.max(1,Math.round(SPD*SUB[r]*(it.sec?2:1)*(g.perk=="talk"?1.1:1)*(1+.2*g.u.l)*(1+k*.3)*(1+Math.pow(g.s,.8)/200)*(1-.9*g.s/CAP)*pm()*sm()*period().m));gain=Math.min(gain,CAP-g.s);g.s+=gain;it.g=gain;
+qp("o",1,k);if(r>=2)qp("f",1,k);chat(3,it);return it}
+var MAXORD=5; /* сколько посылок можно держать нераспакованными */
+function room(){return Math.max(0,MAXORD-g.ord.length)}
+function buy(k,n){if(!canShip(k)){toast("Дрон не поднимет такую коробку. Выбери другую доставку");return}if(!room()){toast("Уже "+g.ord.length+" посылок. Сначала распакуй!");return}n=Math.min(n,room());var c=dp(k)*n;if(g.m<c||lvl()<k)return;g.m-=c;for(var i=0;i<n;i++){var o=mkOrder(k);if(o.v==3)inb("night");g.ord.push(o)}save();toast("Заказано: "+n+" шт. Ждите доставку");render()}
+function quick(lim,silent){if(nobox()){if(!silent)away();return}var n=0,best=-1,gs=0,found=[];for(var i=0;i<g.ord.length&&n<lim;){if(g.ord[i].at<=Date.now()){var it=grant(g.ord[i].k,g.ord[i].l);g.ord.splice(i,1);n++;gs+=it.g;if(it.sec)found.push(it.e+" "+it.n);if(it.r>best)best=it.r}else i++}
+if(n){if(!silent){toast("Открыто: "+n+" · +"+fm(gs)+" подп. · лучшее: "+RN[best]+(found.length?" · 🤫 СЕКРЕТ: "+found.join(", "):""));beep(best);if(best>=3){speak(PH[best][0]);confetti()}}win();save();render()}}
+function away(){var b=blk();if(b){toast(b.why+": распаковка пока невозможна");return true}if(!trip())return false;toast("🚫 Идёт выездной стрим. Коробки откроешь, когда вернёшься");return true}
+function openBox(i){if(away())return;var o=g.ord[i];if(!o||o.at>Date.now())return;cur={i:i,t:0,k:o.k};showBox()}
 function showBox(){$("ov").style.display="flex";$("st").innerHTML='<p>Тапай по коробке, чтобы разрезать скотч ('+(3-cur.t)+')</p><button id="bx" aria-label="Коробка">'+BE[cur.k]+'</button>';$("bx").onclick=function(){cur.t++;this.classList.remove("sh");void this.offsetWidth;this.classList.add("sh");if(cur.t>=3)reveal();else $("st").firstChild.textContent="Тапай по коробке, чтобы разрезать скотч ("+(3-cur.t)+")"}}
-function reveal(){var it=grant(cur.k),ph=PH[it.r][Math.floor(Math.random()*3)];g.ord.splice(cur.i,1);
-$("st").innerHTML='<div id="rv" style="border-color:var(--c'+it.r+')"><div class="em">'+it.e+'</div><h2>'+it.n+'</h2><div class="tag'+it.r+'">'+RN[it.r]+' · '+fm(it.p)+' ₽ · +'+fm(it.g)+' подп.</div><div class="ph">'+ph+'</div><button class="b" id="ok">Продолжить стрим</button></div>';
+function reveal(){var it=grant(cur.k,(g.ord[cur.i]||{}).l),ph=PH[it.r][Math.floor(Math.random()*3)];g.ord.splice(cur.i,1);
+$("st").innerHTML='<div id="rv" style="border-color:var(--c'+it.r+')"><div class="em">'+it.e+'</div><h2>'+it.n+'</h2><div class="tag'+it.r+'">'+(it.sec?"🤫 СЕКРЕТ коробки · на полке ⭐":RN[it.r])+' · '+fm(it.p)+' ₽ · +'+fm(it.g)+' подп.</div><div class="ph">'+ava()+" "+me()+": «"+ph+'»</div><button class="b" id="ok">Продолжить стрим</button></div>';
 $("ok").onclick=function(){$("ov").style.display="none";cur=null;win();save();render()};
 speak(ph);beep(it.r);if(it.r>=3)confetti()}
-function win(){if(!g.won&&g.m>=WM&&g.s>=CAP-.5){g.won=1;toast("🏆 Невозможное сделано: все подписаны, все деньги твои!")}}
-function sell(id){var j=g.inv.findIndex(function(x){return x.id==id});if(j<0||g.inv[j].pin)return;var x=g.inv[j],v=val(x);if(x.f)toast("🤥 Это оказалась подделка! Продано за "+fm(v)+" ₽");g.m+=v;g.inv.splice(j,1);qp("s",1);win();save();render()}
+function win(){if(!g.won&&g.m>=WM&&g.s>=CAP-.5){g.won=1;toast("🏆 "+me()+", невозможное сделано: все подписаны, все деньги твои!")}}
+function sell(id){var j=g.inv.findIndex(function(x){return x.id==id});if(j<0||g.inv[j].pin)return;var x=g.inv[j],v=val(x);if(x.f)inb("fake");if(x.f)toast("🤥 Это оказалась подделка! Продано за "+fm(v)+" ₽");g.m+=v;g.inv.splice(j,1);qp("s",1,x.k||0);win();save();render()}
 function pin(id){var x=g.inv.find(function(x){return x.id==id});if(x)x.pin=!x.pin;save();render()}
-function sellG(m){var s=0,c=0;g.inv=g.inv.filter(function(x){if(!x.pin&&(m==2||x.r<=1)){s+=val(x);c++;return false}return true});g.m+=s;qp("s",c);toast("Продано: "+c+" шт. за "+fm(s)+" ₽");win();save();render()}
+var sa=0;
+function sellG(m){if(m==2){if(Date.now()>sa){sa=Date.now()+4000;render();setTimeout(function(){if(T=="inv"&&!cur)render()},4100);return}sa=0}var s=0,c=0,cq=0,mk=g.q?g.q.mk||0:0;g.inv=g.inv.filter(function(x){if(!x.pin&&(m==2||x.r<=1)){if(x.f)inb("fake");s+=val(x);c++;if((x.k||0)>=mk)cq++;return false}return true});g.m+=s;qp("s",cq);toast("Продано: "+c+" шт. за "+fm(s)+" ₽");win();save();render()}
 function help(){g.m+=150;g.wk++;save();toast("Смена закрыта: +150 ₽");render()}
 function stuck(){return g.m<99&&!g.ord.length&&!g.inv.some(function(x){return !x.pin})?card("🚚","Деньги закончились","Подработай и вернись в игру",'<button class="b" data-d="1">+150 ₽</button>'):""}
-function newQ(){var t=["o","f","s"][Math.floor(Math.random()*3)],L=lvl();g.q={t:t,n:t=="f"?1+(L>5?1:0):2+Math.min(L,8),d:0,done:0,who:QN[Math.floor(Math.random()*6)],rw:Math.round(100*Math.pow(2.6,L)+g.m*.03),rs:Math.round((10+g.s*.01)*(1+L))}}
-function qp(t,by){var q=g.q;if(q&&q.t==t&&!q.done){q.d=Math.min(q.n,q.d+by);if(q.d>=q.n){q.done=1;toast("Задание выполнено! Награда в «Эфире»")}}}
-function claim(){var q=g.q;if(!q||!q.done)return;g.m+=q.rw;g.s=Math.min(CAP,g.s+q.rs);toast("Награда: +"+fm(q.rw)+" ₽, +"+fm(q.rs)+" подп.");newQ();win();save();render()}
+function newQ(){var t=["o","f","s"][Math.floor(Math.random()*3)],L=lvl();g.q={t:t,n:t=="f"?1+(L>5?1:0):2+Math.min(L,8),d:0,done:0,who:QN[Math.floor(Math.random()*6)],dl:0,mk:Math.floor(L/2),rw:Math.round(100*Math.pow(2.6,L)+inc()*60),rs:Math.round(SPD*Math.max(10,(TH[Math.min(L+1,19)]-TH[L])*.05))};g.q.dl=g.pt+qT()+extra(g.q.n,g.q.mk)}
+function qp(t,by,k){var q=g.q;if(q&&q.t==t&&!q.done){if(k!=null&&k<(q.mk||0))return;q.d=Math.min(q.n,q.d+by);if(q.d>=q.n){q.done=1;toast("Задание выполнено! Награда в «Эфире»")}}}
+function claim(){var q=g.q;if(!q||!q.done)return;inb("q");g.m+=q.rw;g.s=Math.min(CAP,g.s+q.rs);toast("Награда: +"+fm(q.rw)+" ₽, +"+fm(q.rs)+" подп.");newQ();win();save();render()}
 function uc(u){return Math.round(u[4]*Math.pow(9,g.u[u[0]]))}
 function upg(k){var u=UP.find(function(x){return x[0]==k});if(!u||g.u[k]>=10||g.m<uc(u))return;g.m-=uc(u);g.u[k]++;save();toast(u[1]+": уровень "+g.u[k]);render()}
 function zc(i){return Math.round(BZ[i][2]*Math.pow(1.15,g.bz[i]))}
 function zb(i){if(g.m<zc(i))return;g.m-=zc(i);g.bz[i]++;save();render()}
-function ev(){var r=Math.floor(Math.random()*7),x;
-if(r==0){x=Math.round(g.s*.03+20);g.s=Math.min(CAP,g.s+x);toast("🔥 Ролик взорвал ленту: +"+fm(x)+" подп.")}
-else if(r==1){x=Math.round(Math.max(200,g.m*.05));g.m+=x;toast("🤝 Спонсорская реклама: +"+fm(x)+" ₽")}
-else if(r==2){x=Math.round(g.s*.01);g.s-=x;toast("😡 Хейтеры в комментариях: −"+fm(x)+" подп.")}
-else if(r==3){g.mk=1.3;toast("📈 Ажиотаж на рынке: цены продажи ×1,3")}
+function ev(){var r=Math.floor(Math.random()*7),x;if(offair()&&r!=3&&r!=4)return;
+if(r==0){x=Math.round(Math.min(g.s*.03,Math.max(0,TH[Math.min(lvl()+1,19)]-TH[lvl()])*.05)+20);x=Math.round(x*SPD);g.s=Math.min(CAP,g.s+x);toast("🔥 Ролик взорвал ленту: +"+fm(x)+" подп.")}
+else if(r==1){x=Math.round(Math.max(200,Math.min(g.m*.05,inc()*180)));g.m+=x;toast("🤝 Спонсорская реклама: +"+fm(x)+" ₽")}
+else if(r==2){x=loseSubs(Math.round(g.s*.01));toast(x?"😡 Хейтеры в комментариях: −"+fm(x)+" подп.":"😡 Хейтеры пришли, но уровень не пошатнули")}
+else if(r==3){g.mk=1.3;g.mkt=Date.now()+9e4;toast("📈 Ажиотаж на рынке: цены продажи ×1,3 на 90 с")}
 if(r==4){g.bu={r:1+Math.floor(Math.random()*4),t:Date.now()+9e4};toast("🧐 Пришёл скупщик: «"+RN[g.bu.r]+"» ×2 на 90 с")}else if(r>=5)donate();win();save();if(!cur)render()}
 function card(em,t,sub,btn,cls){return '<div class="card '+(cls||"")+'"><div class="em">'+em+'</div><div class="t">'+t+'<small>'+sub+'</small></div>'+(btn||"")+'</div>'}
 function gb(l,v,tg,note){var p=Math.min(100,Math.log10(v+1)/Math.log10(tg)*100);return '<div><b>'+l+'</b>: '+fm(v)+' / '+fm(tg)+'</div><div class="gb"><i style="width:'+p+'%"></i></div><small style="color:var(--mut)">'+note+'</small>'}
 function hdr(){var l=lvl(),pc=l<19?Math.min(100,(g.s-TH[l])/(TH[l+1]-TH[l])*100):100;
-$("hd").innerHTML='<div><div class="mn gold">'+fm(g.m)+' ₽</div><small>+'+fm(inc())+' ₽/с</small></div><div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div style="text-align:right"><b>'+LN[l]+(g.won?" 🏆":"")+'</b><small>👥 '+fm(g.s)+'</small></div><button class="fs" aria-label="На весь экран">⛶</button></div><div class="pb"><i style="width:'+pc+'%"></i></div>'}
-function render(){hdr();var l=lvl(),h="";
+$("hd").innerHTML='<div><div class="mn gold">'+fm(g.m)+' ₽</div><small>+'+fm(inc())+' ₽/с</small></div><div style="display:flex;gap:10px;align-items:center;justify-content:flex-end"><div style="text-align:right"><b class="hn" style="display:block">'+ava()+" "+me()+(g.won?" 🏆":"")+'</b><small>'+LN[l]+'</small><small>👥 '+fm(g.s)+'</small></div><button class="fs" aria-label="На весь экран">⛶</button></div><div class="clk">'+clockLine()+'</div><div class="pb"><i style="width:'+pc+'%"></i></div>'}
+var shown="";
+function render(){hdr();if(pd&&Date.now()-pd<3000){rp=1;return}var l=lvl(),h="";
 document.querySelectorAll("nav button").forEach(function(b){b.className=b.dataset.t==T?"on":""});
-if(T=="shop"){h+=stuck()+saleBar()+"<h3>Секретные коробки</h3>";for(var t=0;t<17&&t<=l+1;t++){var lk=t>l,p=bq(t);h+=card(BE[t],BN[t],lk?"🔒 С уровня «"+LN[t]+"»":fm(p)+" ₽ · доставка "+Math.round(dt(t)/1000)+" с",lk?"":'<div class="bb"><button class="b" data-b="'+t+'" data-n="1"'+(g.m<p?" disabled":"")+'>×1</button><button class="b alt" data-b="'+t+'" data-n="10"'+(g.m<p*10?" disabled":"")+'>×10</button></div>',lk?"lk":"")}}
-if(T=="live"){var now=Date.now(),ready=g.ord.filter(function(o){return o.at<=now}).length;var q=g.q;
-if(q){var tx=q.t=="o"?"Открой коробок: "+q.n:q.t=="f"?"Найди редких или лучше: "+q.n:"Продай предметов: "+q.n;h+="<h3>Задание от подписчика</h3>"+card("💬","@"+q.who+": «"+tx+"»","Прогресс "+q.d+"/"+q.n+" · награда "+fm(q.rw)+" ₽ и "+fm(q.rs)+" подп.",q.done?'<button class="b" data-q="1">Забрать</button>':"")}
-h+=daily()+sgBar()+"<h3>Посылки</h3>"+stuck();if(ready>1)h+='<div class="row"><button class="b" data-k="1">Открыть все готовые ('+ready+')</button></div>';
+if(T=="shop"){var fr=room(),mx=fr||MAXORD;h+=stuck()+saleBar()+"<h3>Секретные коробки</h3>"+card("📦","Посылок: "+g.ord.length+" / "+MAXORD,fr?"Можно заказать ещё: "+fr:"Мест нет. Распакуй посылки в «Эфире», тогда можно купить ещё")+dvBar();for(var t=0;t<17&&t<=l+1;t++){var lk=t>l,p=dp(t);h+=card(BE[t],BN[t],lk?"🔒 С уровня «"+LN[t]+"»":'<span class="kv"><span class="a">💰 '+fm(p)+' ₽</span><span>🚚 '+dvText(t)+'</span></span><span class="st '+(g.sec&&g.sec[t]?"on":"")+'">'+(g.sec&&g.sec[t]?"✨ Секрет найден: "+SC[t][1]:"🤫 Секрет не найден")+"</span>",lk?"":'<div class="bb"><button class="b" data-b="'+t+'" data-n="1"'+(g.m<p||!fr||!canShip(t)?" disabled":"")+'>×1</button><button class="b alt" data-b="'+t+'" data-n="'+mx+'"'+(g.m<p*mx||!fr||!canShip(t)?" disabled":"")+'>×'+mx+'</button></div>',lk?"lk":"")}}
+if(T=="live"){var now=Date.now(),ready=g.ord.filter(function(o){return o.at<=now}).length;var q=g.q;h+=scene()+evCard()+billCard();
+h+="<h3>Посылки "+g.ord.length+" / "+MAXORD+"</h3>"+(blk()?card("⛔",blk().why,"Не работают распаковка, донаты, реклама и коллаборации"+(g.hev&&BLK[g.hev.i]?". Реши проблему выше или подожди":"")+'<span class="tm">⏳ '+left(blk().end)+"</span>"):"")+(trip()?card(TR[trip().i][0],me()+" в отъезде",'<span class="kv"><span class="g">📈 +'+TR[trip().i][4]+'% к доходу</span><span>👥 +'+fm(trip().gs||0)+' подп.</span></span><span class="st on">● Выезд идёт · ещё '+left(trip().end)+"</span>Коробки откроются после возвращения","","act"):"")+stuck();if(ready>1)h+='<div class="row"><button class="b" data-k="1"'+(nobox()?" disabled":"")+'>Открыть все готовые ('+ready+')</button></div>';
 if(!g.ord.length)h+='<p style="color:var(--mut)">Пока пусто. Закажи коробку в магазине.</p>';
-g.ord.slice(0,12).forEach(function(o,i){var left=Math.ceil((o.at-now)/1000);h+=card(BE[o.k],BN[o.k],left>0?"В пути: "+left+" с":"Доставлено!",left>0?"":'<button class="b" data-o="'+i+'">Открыть</button>')});
+g.ord.slice(0,12).forEach(function(o,i){var left=Math.ceil((o.at-now)/1000);h+=card(BE[o.k],BN[o.k],track(o),left>0?"":'<button class="b" data-o="'+i+'"'+(nobox()?" disabled":"")+'>Открыть</button>',"par")});
 if(g.ord.length>12)h+='<p style="color:var(--mut)">…и ещё '+(g.ord.length-12)+' в очереди</p>';
-h+='<h3>Чат стрима</h3><div class="chat">'+(ch.length?ch.map(function(c){return"<div>"+c+"</div>"}).join(""):"<div>Чат ждёт распаковку…</div>")+"</div>"}
-if(T=="inv"){h+=buyer()+"<h3>Склад</h3><p style=\"color:var(--mut)\">Рынок сейчас: "+Math.round(g.mk*100)+"% от цены · предметов: "+g.inv.length+"</p>";
-if(g.inv.length)h+='<div class="row"><button class="b alt" data-j="1">Продать хлам и обычное</button><button class="b" data-j="2">Продать всё</button></div>';
-g.inv.slice(-30).reverse().forEach(function(x){h+=card(x.e,x.n+(x.pin?" ⭐":""),RN[x.r]+" · "+fm(price(x))+" ₽"+(x.f?" · ❓ подлинность?":"")+(x.bk?" · 🔧 сломан":""),'<div class="bb"><button class="b" data-s="'+x.id+'"'+(x.pin?" disabled":"")+'>Продать</button><button class="b alt" data-p="'+x.id+'" aria-label="На полку">⭐</button>'+(x.bk?'<button class="b alt" data-w="'+x.id+'">Починить '+fm(Math.round(x.p*.2))+'</button>':"")+'</div>',"r"+x.r)})}
+if(q){var tx=q.t=="o"?"Открой коробок: "+q.n:q.t=="f"?"Найди редких или лучше: "+q.n:"Продай предметов: "+q.n;if(q.mk)tx+=(q.t=="s"?" (из коробок":" (коробки")+" от тира «"+BN[q.mk]+"»)";h+="<h3>Задание для тебя, "+me()+"</h3>"+card("💬","@"+q.who+": «"+tx+"»","Прогресс "+q.d+"/"+q.n+" · награда "+fm(q.rw)+" ₽ и "+fm(q.rs)+" подп."+(q.done||lvl()<2?"":" · ⏳ <span data-dl=\""+q.dl+"\">"+tl(q.dl)+"</span>"),q.done?'<button class="b" data-q="1">Забрать</button>':"")}
+h+=daily()+sgBar();h+='<h3>Чат стрима · '+me()+'</h3><div class="chat">'+(ch.length?ch.map(function(c){return"<div>"+c+"</div>"}).join(""):"<div>Чат ждёт распаковку…</div>")+"</div>"}
+if(T=="inv"){h+=buyer()+"<h3>Склад</h3><p style=\"color:var(--mut)\">Рынок сейчас: "+Math.round(g.mk*100)+"% от цены · предметов: "+g.inv.length+"</p>"+'<p class="note" style="font-size:14px">'+(g.mk>=1.2?"📈 Хороший момент для продажи!":g.mk<1?"📉 Рынок просел: ценное лучше придержать (⭐).":"💡 Выгоднее всего продавать при рынке от 120% или скупщику.")+"</p>";
+if(g.inv.length)h+='<div class="row"><button class="b alt" data-j="1">Продать хлам и обычное</button><button class="b" data-j="2">'+(Date.now()<sa?"⚠️ Точно? +"+fm(g.inv.reduce(function(a,x){return a+(x.pin?0:val(x))},0))+" ₽":"Продать всё")+'</button></div>';
+g.inv.slice(-30).reverse().forEach(function(x){h+=card(x.e,x.n+(x.pin?" ⭐":""),'<span class="kv"><span style="color:var(--tc'+x.r+');border-color:var(--c'+x.r+')">'+RN[x.r]+'</span><span class="a">💰 '+fm(price(x))+' ₽</span>'+((x.q||x.f)?"<span>❓ подлинность?</span>":"")+(x.bk?"<span>🔧 сломан</span>":"")+"</span>",'<div class="bb"><button class="b" data-s="'+x.id+'"'+(x.pin?" disabled":"")+'>Продать</button><button class="b alt" data-p="'+x.id+'" aria-label="На полку">⭐</button>'+(x.bk?'<button class="b alt" data-w="'+x.id+'">Починить '+fm(Math.round(x.p*FIXC))+' · '+Math.round(fixok()*100)+'%</button>':"")+'</div>',"r"+x.r)})}
 if(T=="stu"){h+="<h3>Студия</h3>";UP.forEach(function(u){var v=g.u[u[0]],mx=v>=10;h+=card(u[2],u[1]+" · ур. "+v+"/10",u[3],'<button class="b" data-u="'+u[0]+'"'+(mx||g.m<uc(u)?" disabled":"")+'>'+(mx?"Макс":fm(uc(u))+" ₽")+'</button>')});
-h+="<h3>Бизнесы</h3><p style=\"color:var(--mut);margin:0 0 8px\">Приносят доход каждую секунду.</p>";BZ.forEach(function(b,i){h+=card(b[1],b[0]+" × "+g.bz[i],"+"+fm(b[2]/300*am())+" ₽/с за штуку",'<button class="b" data-z="'+i+'"'+(g.m<zc(i)?" disabled":"")+'>'+fm(zc(i))+" ₽</button>")})}
-if(T=="goal"){h+="<h3>Статистика</h3>"+stats()+extraGoal()+"<h3>Главные цели</h3>"+gb("👥 Подписаться должны все",g.s,CAP,"Из 8,3 млрд землян (ООН) 6,3 млрд пользуются интернетом (ITU, 2026). Вычтено примерно 0,1 млрд тех, кто не может смотреть. Это оценка для игры.")+gb("💰 Все деньги планеты",g.m,WM,"Мировая денежная масса около 150 трлн $ (июнь 2026) по условному курсу 80 ₽/$.");
-var n=0;h+="<h3>Достижения</h3>";A.forEach(function(a){var d=a[1]();if(d)n++;h+='<div class="'+(d?"ok":"")+'" style="padding:3px 0">'+(d?"✔ ":"🔒 ")+a[0]+"</div>"});h+="<p>Бонус к доходу: +"+Math.round((am()-1)*100)+"%</p><h3>Новая игра</h3><button class=\"b alt\" data-x=\"1\">"+(rq?"⚠️ Точно сбросить? Нажми ещё раз":"Сбросить прогресс")+"</button>"}
-if(T=="stu")h+=extraStu();if(T=="col")h+=album();var oc=document.querySelector(".chat"),cs=oc?oc.scrollTop:0,bt=!oc||oc.scrollTop+oc.clientHeight>=oc.scrollHeight-40;$("mn").innerHTML=h;var nc=document.querySelector(".chat");if(nc)nc.scrollTop=bt?nc.scrollHeight:cs}
-$("mn").onclick=function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;if(d.b)buy(+d.b,+d.n);else if(d.o)openBox(+d.o);else if(d.s)sell(d.s);else if(d.p)pin(d.p);else if(d.j)sellG(+d.j);else if(d.d)help();else if(d.u)upg(d.u);else if(d.z)zb(+d.z);else if(d.q)claim();else if(d.k)quick(1e9);else if(d.x)reset();else if(d.y)dly();else if(d.r)rebirth();else if(d.w)fix(d.w);else if(d.c)collab(+d.c);else if(d.h)thm(+d.h)};
+}
+if(T=="life")h+=life();
+if(T=="goal"){h+="<h3>Главные цели</h3>"+gb("👥 Подписаться должны все",g.s,CAP,"Из 8,3 млрд землян (ООН) 6,3 млрд пользуются интернетом (ITU, 2026). Вычтено примерно 0,1 млрд тех, кто не может смотреть. Это оценка для игры.")+gb("💰 Все деньги планеты",g.m,WM,"Мировая денежная масса около 150 трлн $ (июнь 2026) по условному курсу 80 ₽/$.");
+h+=rating()+"<h3>Достижения · "+A.filter(got).length+" / "+A.length+'</h3><p style="color:var(--mut);margin:0">Каждое даёт +'+ACB*100+'% к доходу.</p>';var gr="";A.forEach(function(x){if(x[2]!=gr){gr=x[2];var l=A.filter(function(y){return y[2]==gr});h+='<div class="grp">'+gr+" · "+l.filter(got).length+"/"+l.length+"</div>";l.sort(function(p,q){return got(q)-got(p)}).forEach(function(y){h+='<div class="'+(got(y)?"ok":"")+'" style="padding:3px 0">'+(got(y)?"✔ ":"🔒 ")+y[0]+"</div>"})}});h+="<p>Общий бонус к доходу (достижения, альбом, ★): +"+Math.round((am()-1)*100)+"%</p>"+extraGoal()+"<h3>Профиль</h3><button class=\"b alt\" data-pr=\"1\">✏️ Изменить имя и образ</button><h3>Сброс игры</h3><p style=\"color:var(--mut);margin:0 0 8px\">Стирает весь прогресс без наград.</p><button class=\"b alt\" data-x=\"1\">"+(rq?"⚠️ Точно сбросить? Нажми ещё раз":"Сбросить прогресс")+"</button>"}
+if(T=="stu")h+=extraStu();if(T=="col")h+="<h3>Статистика: "+me()+"</h3>"+stats()+album();if(h===shown)return;shown=h;var oc=document.querySelector(".chat"),cs=oc?oc.scrollTop:0,bt=!oc||oc.scrollTop+oc.clientHeight>=oc.scrollHeight-40;$("mn").innerHTML=h;var nc=document.querySelector(".chat");if(nc)nc.scrollTop=bt?nc.scrollHeight:cs}
+$("mn").onclick=function(e){var b=e.target.closest("button");if(!b)return;var d=b.dataset;if(d.b)buy(+d.b,+d.n);else if(d.o)openBox(+d.o);else if(d.s)sell(d.s);else if(d.p)pin(d.p);else if(d.j)sellG(+d.j);else if(d.d)help();else if(d.u)upg(d.u);else if(d.z)zb(+d.z);else if(d.q)claim();else if(d.k)quick(1e9);else if(d.x)reset();else if(d.y)dly();else if(d.r)rebirth();else if(d.w)fix(d.w);else if(d.c)collab(+d.c);else if(d.h)thm(+d.h);else if(d.pr)intro();else if(d.lb)lbuy(d.lb);else if(d.ls)lsell(d.ls);else if(d.dv)setDv(d.dv-1);else if(d.lu)use(d.lu);else if(d.go)go(+d.go);else if(d.ea)answer(+d.ea);else if(d.bill)payBill();else if(d.lc){lc=d.lc;lsl="";render()}};
 document.querySelector("nav").onclick=function(e){var b=e.target.closest("button");if(b){T=b.dataset.t;render();$("mn").scrollTop=0}};
 function fs(){var d=document,e=d.documentElement;try{if(d.fullscreenElement||d.webkitFullscreenElement){(d.exitFullscreen||d.webkitExitFullscreen).call(d)}else{var f=e.requestFullscreen||e.webkitRequestFullscreen;if(!f){toast("Ваш браузер не поддерживает полный экран");return}var p=f.call(e);if(p&&p.catch)p.catch(function(){toast("Полный экран здесь недоступен")})}}catch(x){toast("Полный экран здесь недоступен")}}
-var TM=[["Золото","#e9c46a","#b8892f",0],["Неон","#ff4fd8","#a78bfa",5e3],["Изумруд","#5ee6a8","#17986a",5e5],["Рубин","#ff7a8a","#c2183a",5e7],["Ретро","#ffb347","#e8590c",5e9]];
+/* [название, цвет 1, цвет 2, цена, с какого жилья (0 = у родителей), описание] — от хлама к роскоши */
+var TM=[["Мамин ковёр","#d9a38f","#a4574a",0,0,"Бордовый ворс, висит с 1987 года"],
+["Серый скотч","#bcc3cc","#6f7884",300,0,"Им держится вообще всё"],
+["Картон","#d6b48a","#96704a",800,0,"Фон из пустых коробок"],
+["Бабушкины обои","#b9c98f","#718647",2e3,0,"Цветочек к цветочку"],
+["Изолента","#7fb2e5","#3470ad",5e3,0,"Синяя, надёжная"],
+["Общажная лампа","#f3d877","#b69322",15e3,1,"Тёплый свет одной лампочки"],
+["Мята","#9be0cb","#3d9a82",6e4,2,"Свежий ремонт своими руками"],
+["Лаванда","#c9b6f2","#7f65bd",2e5,2,"Спокойный эфир"],
+["Неон","#ff7fe0","#a672f5",5e5,3,"Подсветка как у больших"],
+["Океан","#6fd6f0","#1b86b3",4e6,4,"Для комнаты под стримы"],
+["Закат","#ffb36b","#e2576f",15e6,5,"Вид с веранды"],
+["Изумруд","#5ee6a8","#17986a",5e7,5,"Дорого и спокойно"],
+["Рубин","#ff8a98","#d0345a",25e7,6,"Пентхаусный шик"],
+["Ретро","#ffb347","#e8590c",12e8,7,"Винил и закатные полосы"],
+["Золото","#e9c46a","#b8892f",5e9,8,"Теперь можно"],
+["Космос","#a9b8ff","#6a5be0",5e11,10,"Цвет земного восхода"]];
 var CB=[["🎤","Мини-блогер",.01,.01,60],["🎥","Блогер-миллионник",.05,.04,180],["⭐","Мировая звезда",.15,.12,600]];
 var RVN=["Мистер Бокс","Анжела Распаковка","Дядя Гаджет","Тётя Посылка","Король Али"];
 var DN=["Держи на пельмени!","Распакуй уже что-нибудь крутое!","Это тебе от бабушки.","Лучший стрим в сети!","Купи себе нормальный нож для скотча.","Привет маме!","Больше хлама богу хлама!","На новую лампу."];
 var rr=0;
 function pm(){return 1+.1*g.sp}
-function nsets(){var n=0;I.forEach(function(a){if(a.every(function(b){return g.col[b[1]]}))n++});return n}
+function boxItems(k){return[].concat.apply([],BI[k])}
+function boxDone(k){var c=(g.bc||{})[k]||{};return boxItems(k).every(function(x){return c[x[1]]})}
+function nsets(){var n=0;BI.forEach(function(a,k){if(boxDone(k))n++});return n}
 function val(x){var v=price(x);return x.f?Math.max(1,Math.round(v*.3)):v}
 function sale(){var d=new Date(),m=d.getMonth()+1,x=d.getDate();if(m==11&&x>=20)return["🛍️ Чёрная пятница",.8];if((m==12&&x>=20)||(m==1&&x<=10))return["🎄 Новогодняя распродажа",.85];return null}
 function bq(t){var s=sale();return Math.round(bp(t)*(s?s[1]:1))}
 function saleBar(){var s=sale();return s?card("🔥",s[0],"Скидка "+Math.round((1-s[1])*100)+"% на все коробки"):""}
-function buyer(){var b=g.bu;if(!b||b.t<Date.now())return"";return card("🧐","Скупщик-коллекционер","Берёт «"+RN[b.r]+"» вдвое дороже ещё "+Math.ceil((b.t-Date.now())/1000)+" с")}
-function fix(id){var x=g.inv.find(function(y){return y.id==id});if(!x||!x.bk)return;var c=Math.round(x.p*.2);if(g.m<c){toast("Не хватает денег на ремонт");return}g.m-=c;x.bk=0;save();render()}
-function donate(){var a=Math.max(50,Math.round(inc()*30+g.m*.01)),t=pk(DN),n=pk(NA)+"_"+pk(NB);g.m+=a;toast("💸 "+n+" задонатил "+fm(a)+" ₽: «"+t+"»");speak(t);ch.push("💸 "+n+": "+t);ch=ch.slice(-100);g.c2=ch}
-function sgChk(){var s=g.sg;if(s.d>=s.n){var rw=Math.round(300+g.m*.02);g.m+=rw;g.s=Math.min(CAP,g.s+Math.round(g.s*.01+5));toast("🎯 Цель стрима выполнена: +"+fm(rw)+" ₽");g.sg={n:Math.min(50,s.n+3),d:0}}}
-function sgBar(){var s=g.sg;return '<div style="margin-top:10px"><b>🎯 Цель стрима</b>: распаковать '+s.n+' коробок ('+s.d+'/'+s.n+')</div><div class="gb"><i style="width:'+Math.min(100,s.d/s.n*100)+'%"></i></div>'}
-function daily(){return g.dl==new Date().toDateString()?"":card("🎁","Ежедневный бонус","Серия: "+g.sk+" дн. Чем длиннее серия, тем больше награда",'<button class="b" data-y="1">Забрать</button>')}
-function dly(){var d=new Date().toDateString();if(g.dl==d)return;var y=new Date(Date.now()-864e5).toDateString();g.sk=g.dl==y?g.sk+1:1;var rw=Math.round((500+inc()*600+g.m*.01)*(1+.1*Math.min(g.sk,10)));g.m+=rw;g.dl=d;toast("🎁 Бонус дня: +"+fm(rw)+" ₽ (серия "+g.sk+")");save();render()}
-function collab(i){var b=CB[i],n=Date.now();if((g.cb[i]||0)>n)return;var c=Math.max(500,Math.round(g.m*b[2]));if(g.m<c)return;g.m-=c;var x=Math.min(CAP-g.s,Math.max(30,Math.round(g.s*b[3])));g.s+=x;g.cb[i]=n+b[4]*1000;toast(b[1]+": +"+fm(x)+" подп.");win();save();render()}
+function buyer(){var b=g.bu;if(!b||b.t<Date.now())return"";var l=Math.ceil((b.t-Date.now())/1000);return card("🧐","Скупщик-коллекционер",'Платит <b>вдвое больше</b><br>за редкость: <b class="tag'+b.r+'">'+RN[b.r]+'</b><span class="tm">⏳ Осталось <b>'+Math.floor(l/60)+":"+("0"+l%60).slice(-2)+'</b></span><span class="trk"><i style="width:'+Math.min(100,l/90*100)+'%"></i></span>')}
+var FIXC=.3,FIXOK=.75; /* цена ремонта (доля базовой цены) и шанс успеха */
+function fix(id){var x=g.inv.find(function(y){return y.id==id});if(!x||!x.bk)return;var c=Math.round(x.p*FIXC);if(g.m<c){toast("Не хватает денег на ремонт");return}g.m-=c;if(Math.random()<fixok()){x.bk=0;inb("fix");toast("🔧 Починено: "+x.n)}else inb("fail"),toast("💥 Не получилось починить. Можно попробовать ещё раз");save();render()}
+function donate(){if(offair())return;var a=Math.round(Math.max(50,inc()*30+Math.min(g.m*.01,inc()*60+200))*dk()),t=pk(DN),n=vnm();g.m+=a;toast("💸 "+n+" задонатил "+(g.name?me()+" ":"")+fm(a)+" ₽: «"+t+"»");speak(t);ch.push("💸 "+n+": "+t);ch=ch.slice(-100);g.c2=ch}
+function qT(){return 900+60*lvl()}
+function tl(d){var l=Math.max(0,Math.round(d-g.pt));return Math.floor(l/60)+":"+("0"+l%60).slice(-2)}
+function loseSubs(x){g.hw=g.hw||{t:-1e9,b:0,x:0};if(g.pt-g.hw.t>600||g.hw.t>g.pt)g.hw={t:g.pt,b:g.s,x:0};var a=Math.max(0,Math.round(.05*g.hw.b)-g.hw.x);x=Math.max(0,Math.min(x,a,Math.round(g.s-TH[lvl()])));g.hw.x+=x;g.s-=x;return x}
+function chkDl(){if(nobox()){if(g.q&&g.q.dl)g.q.dl++;if(g.sg.dl)g.sg.dl++}var on=lvl()>=2&&g.s<CAP*.97,T=qT(),lost=0,n=0,q=g.q;
+if(q&&!q.done&&q.dl&&g.pt>=q.dl){q.dl=g.pt+T+extra(q.n,q.mk);if(on){lost+=loseSubs(Math.round(g.s*.02));n++}}
+if(g.sg.dl&&g.pt>=g.sg.dl){g.sg.dl=g.pt+T+extra(g.sg.n,Math.floor(lvl()/2));if(on){lost+=loseSubs(Math.round(g.s*.02));n++}}
+if(n)toast(lost?"⏳ Не успели вовремя: −"+fm(lost)+" подп.":"⏳ Срок вышел, но подписчиков вы не потеряли")}
+function sgChk(){var s=g.sg;if(s.d>=s.n){var L=lvl(),rw=Math.round(300*Math.pow(2.2,L)+inc()*30);g.m+=rw;g.s=Math.min(CAP,g.s+Math.round(SPD*(5+Math.max(0,TH[Math.min(L+1,19)]-TH[L])*.02)));toast("🎯 Цель стрима выполнена: +"+fm(rw)+" ₽");var nn=Math.min(50,s.n+3);g.sg={n:nn,d:0,dl:g.pt+qT()+extra(nn,Math.floor(lvl()/2))}}}
+function sgBar(){var s=g.sg;return '<div style="margin-top:10px"><b>🎯 Цель стрима</b>: распаковать '+s.n+' коробок'+(lvl()>1?' от тира «'+BN[Math.floor(lvl()/2)]+'»':'')+' ('+s.d+'/'+s.n+')'+(lvl()<2?'':' · ⏳ <span data-dl="'+s.dl+'">'+tl(s.dl)+'</span>')+'</div><div class="gb"><i style="width:'+Math.min(100,s.d/s.n*100)+'%"></i></div>'}
+function daily(){return(g.dl==new Date().toDateString()||Date.now()-(g.dt||0)<216e5)?"":card("🎁","Ежедневный бонус","Серия: "+g.sk+" дн. Чем длиннее серия, тем больше награда",'<button class="b" data-y="1">Забрать</button>')}
+function dly(){var d=new Date().toDateString();if(g.dl==d||Date.now()-(g.dt||0)<216e5)return;var y=new Date(Date.now()-864e5).toDateString();g.sk=g.dl==y?g.sk+1:1;var rw=Math.round((500+inc()*600+g.m*.01)*(1+.1*Math.min(g.sk,10)));g.m+=rw;g.dl=d;g.dt=Date.now();toast("🎁 "+me()+", бонус дня: +"+fm(rw)+" ₽ (серия "+g.sk+")");save();render()}
+/* минимальная цена растёт с уровнем и доходом: потратить все деньги и позвать за копейки не выйдет */
+var CMIN=[500,5000,50000],CSEC=[30,150,600];
+function cc(i){return Math.round(Math.max(CMIN[i]*Math.pow(2,lvl()),g.m*CB[i][2],inc()*CSEC[i]))}
+function collab(i){if(offair()){toast(blk().why+": эфир прерван");return}var b=CB[i],n=Date.now();if((g.cb[i]||0)>n)return;var c=cc(i);if(g.m<c)return;inb("c");if(i==2)inb("star");g.m-=c;var x=Math.min(CAP-g.s,Math.max(15,Math.round(g.s*b[3]*SPD)));g.s+=x;g.cb[i]=n+b[4]*1000;toast(b[1]+": +"+fm(x)+" подп.");win();save();render()}
+/* ===== Знакомство: имя, образ и талант ===== */
+var AV=["🧑‍💻","👩‍💻","👨‍💻","🧔","👱‍♀️","🧑‍🎤","🥷","🐱","👩‍🦰","👨‍🦱","🧑‍🚀","🧙","🦸‍♀️","🤖","🦊","🐼"];
+var PK={talk:["🗣️","Болтун","+10% подписчиков за находки"],trade:["🤝","Торгаш","+7% к цене продажи"],luck:["🍀","Везунчик","секреты выпадают в 1,5 раза чаще"],fix:["🔧","Мастер","ремонт удаётся в 90% случаев"],boss:["💼","Делец","+7% дохода бизнесов"],charm:["💖","Любимчик","+30% донатов"]};
+function fixok(){return g.perk=="fix"?.9:FIXOK}
+function dk(){return g.perk=="charm"?1.3:1}
+function clean(t){return String(t||"").replace(/[<>&"'`]/g,"").replace(/\s+/g," ").trim().slice(0,16)}
+function me(){return clean(g.name)||"Ты"}
+function ava(){return AV.indexOf(g.av)>=0?g.av:AV[0]}
+function intro(){var av=ava(),pe=g.perk,first=!g.perk,nm=clean(g.name);cur={intro:1};$("ov").className="solid";$("ov").style.display="flex";
+function draw(){var f=$("nm");if(f)nm=f.value;
+$("st").innerHTML='<div class="intro"><div class="ttl"><b class="gold">Мама, я в эфире!</b><small>симулятор стримера</small></div><h2>'+(first?"Привет, будущая звезда!":"Твой профиль")+'</h2><label for="nm">Как тебя зовут?</label><input id="nm" maxlength="16" autocomplete="off" placeholder="Например, Мистер Скотч"><p>Образ</p><div class="avs">'+AV.map(function(a){return'<button class="b alt'+(a==av?" sel":"")+'" data-av="'+a+'" aria-pressed="'+(a==av)+'">'+a+'</button>'}).join("")+'</div><p>'+(first?"Талант (выбирается один раз)":"Талант")+'</p><div class="pks">'+Object.keys(PK).filter(function(k){return first||k==pe}).map(function(k){return'<button class="b alt pk'+(k==pe?" sel":"")+'" data-pk="'+k+'" aria-pressed="'+(k==pe)+'">'+PK[k][0]+" <b>"+PK[k][1]+"</b><small>"+PK[k][2]+"</small></button>"}).join("")+'</div><button class="b" id="go">'+(first?"Начать стрим":"Сохранить")+'</button><small id="er" class="warn" role="alert"></small></div>';
+$("nm").value=nm;
+[].forEach.call($("st").querySelectorAll("[data-av]"),function(b){b.onclick=function(){av=b.dataset.av;draw()}});
+[].forEach.call($("st").querySelectorAll("[data-pk]"),function(b){b.onclick=function(){pe=b.dataset.pk;draw()}});
+$("go").onclick=function(){var n=clean($("nm").value);if(!n){$("er").textContent="Напиши имя";return}if(!pe){$("er").textContent="Выбери талант";return}g.name=n;g.av=av;g.perk=pe;$("ov").className="";$("ov").style.display="none";cur=null;if(first){ch.push("💬 "+vnm()+": "+n+", привет! Ждём первую коробку "+pk(EJ));g.c2=ch;toast(av+" Добро пожаловать в эфир, "+n+"!")}save();render()}}
+draw()}
 function applyTh(){var t=TM[g.th]||TM[0],s=document.documentElement.style;s.setProperty("--g1",t[1]);s.setProperty("--g2",t[2])}
-function thm(i){var t=TM[i];if(g.tu.indexOf(i)<0){if(g.m<t[3])return;g.m-=t[3];g.tu.push(i)}g.th=i;applyTh();save();render()}
-function extraStu(){var h="<h3>Коллаборации</h3>",n=Date.now();CB.forEach(function(b,i){var left=Math.ceil(((g.cb[i]||0)-n)/1000),c=Math.max(500,Math.round(g.m*b[2]));h+=card(b[0],b[1],"Цена "+fm(c)+" ₽ · +"+fm(Math.max(30,g.s*b[3]))+" подп."+(left>0?" · ждать "+left+" с":""),'<button class="b" data-c="'+i+'"'+(left>0||g.m<c?" disabled":"")+'>Позвать</button>')});h+="<h3>Оформление студии</h3>";TM.forEach(function(t,i){var un=g.tu.indexOf(i)>=0;h+=card("🎨",t[0]+(g.th==i?" ✓":""),un?"Открыта":"Цена "+fm(t[3])+" ₽",'<button class="b'+(g.th==i?" alt":"")+'" data-h="'+i+'"'+(!un&&g.m<t[3]?" disabled":"")+'>'+(un?"Выбрать":"Купить")+'</button>')});return h}
+function thm(i){var t=TM[i];if(g.tu.indexOf(i)<0){if(g.m<t[3]||hn()<t[4])return;g.m-=t[3];g.tu.push(i)}g.th=i;applyTh();save();render()}
+function extraStu(){var h="<h3>Коллаборации</h3>",n=Date.now();CB.forEach(function(b,i){var left=Math.ceil(((g.cb[i]||0)-n)/1000),c=cc(i);h+=card(b[0],b[1],"Цена "+fm(c)+" ₽ · +"+fm(Math.max(15,g.s*b[3]*SPD))+" подп."+(left>0?" · ждать "+left+" с":""),'<button class="b" data-c="'+i+'"'+(offair()||left>0||g.m<c?" disabled":"")+'>Позвать</button>')});h+="<h3>Оформление студии</h3><p style=\"color:var(--mut);margin:0 0 8px\">Новые цвета открываются вместе с жильём получше.</p>";TM.forEach(function(t,i){var un=g.tu.indexOf(i)>=0,cu=g.th==i,lk=!un&&hn()<t[4],sub=t[5]+"<br>"+(un?"Открыта":lk?"🔒 Нужно жильё: «"+(L.home[t[4]-1].n)+"»":"Цена "+fm(t[3])+" ₽");h+='<div class="card'+(lk?" lk":"")+'"><div class="sw" style="background:linear-gradient(135deg,'+t[1]+','+t[2]+')"></div><div class="t">'+t[0]+'<small>'+sub+'</small></div>'+(lk?"":'<button class="b'+(un?" alt":"")+'" data-h="'+i+'"'+(cu||(!un&&g.m<t[3])?" disabled":"")+'>'+(cu?"✓ Стоит":un?"Выбрать":"Купить")+'</button>')+'</div>'});return h}
 function rvTick(){var gr=[3e-5,2e-5,1.5e-5,1e-5,5e-6];g.rv=g.rv.map(function(v,i){return Math.min(CAP,v*(1+gr[i])+1)})}
-function rating(){var a=g.rv.map(function(s,i){return{n:RVN[i],s:s}});a.push({n:"Ты",s:g.s,me:1});a.sort(function(x,y){return y.s-x.s});var h="<h3>Рейтинг стримеров</h3>";a.forEach(function(x,i){h+='<div class="'+(x.me?"ok":"")+'" style="padding:3px 0;display:flex;justify-content:space-between"><span>'+(i+1)+". "+x.n+(x.me?" ⭐":"")+'</span><span>'+fm(x.s)+"</span></div>"});return h}
-function colls(){var h="<h3>Коллекции</h3>";I.forEach(function(a,i){var f=a.filter(function(b){return g.col[b[1]]}).length;h+='<div class="card r'+i+'"><div class="t">'+RN[i]+' · '+f+'/'+a.length+(f==a.length?" ✔ +5% к доходу":"")+'<small>'+a.map(function(b){return g.col[b[1]]?b[0]:"❔"}).join(" ")+'</small></div></div>'});return h}
-function album(){var tot=0,all=0,h="";I.forEach(function(a,i){var f=a.filter(function(b){return g.col[b[1]]}).length;tot+=f;all+=a.length;h+='<h3 class="tag'+i+'">'+RN[i]+' · '+f+'/'+a.length+(f==a.length?' ✔ +5%':'')+'</h3><div class="ag">'+a.map(function(b){var n=g.col[b[1]];return n?'<div class="sq" style="border-color:var(--c'+i+')"><span class="n tag'+i+'">×'+n+'</span><span class="e">'+b[0]+'</span><small>'+b[1]+'</small></div>':'<div class="sq no"><span class="e">❔</span><small>???</small></div>'}).join("")+'</div>'});return '<h3>Альбом предметов</h3><p style="color:var(--mut);margin:0">Найдено '+tot+' из '+all+'. Каждый собранный набор даёт +5% к доходу.</p>'+h}
-function pgain(){return g.s>=1e6?Math.floor(Math.sqrt(g.s/1e6)):0}
-function rebirth(){if(pgain()<1)return;if(!rr){rr=1;toast("Нажми ещё раз: начать новую карьеру");setTimeout(function(){rr=0;render()},5000);render();return}var gn=pgain();g.sp+=gn;g.pr++;g.m=500*(1+g.sp);g.s=0;g.inv=[];g.ord=[];g.u={l:0,m:0,c:0,d:0,a:0};g.bz=[0,0,0,0,0,0,0];g.mk=1;g.won=0;g.bu=null;g.sg={n:5,d:0};g.rv=[50,2000,8e4,3e6,2e8];newQ();rr=0;toast("🔄 Новая карьера! +"+gn+" ★ ко всему доходу");save();render()}
-function extraGoal(){return rating()+"<h3>Перерождение</h3>"+card("🔄","Новая карьера · ★ "+g.sp,"+"+g.sp*10+"% к доходу и подписчикам · перерождений: "+g.pr+(pgain()?" · получишь +"+pgain()+" ★":" · нужен 1 млн подписчиков"),'<button class="b" data-r="1"'+(pgain()?"":" disabled")+'>'+(rr?"⚠️ Точно?":"Начать")+'</button>')}
+function rating(){var a=g.rv.map(function(s,i){return{n:RVN[i],s:s}});a.push({n:me(),s:g.s,me:1});a.sort(function(x,y){return y.s-x.s});var h="<h3>Рейтинг стримеров</h3>";a.forEach(function(x,i){h+='<div class="'+(x.me?"ok":"")+'" style="padding:3px 0;display:flex;justify-content:space-between"><span>'+(i+1)+". "+x.n+(x.me?" ⭐":"")+'</span><span>'+fm(x.s)+"</span></div>"});return h}
+function sqr(i,e,name,n){return n?'<div class="sq" style="border-color:var(--c'+i+')"><span class="n tag'+i+'">×'+n+'</span><span class="e">'+e+'</span><small>'+name+'</small></div>':'<div class="sq no"><span class="e">❔</span><small>???</small></div>'}
+function album(){g.sec=g.sec||{};g.bc=g.bc||{};var h='<h3>Альбом</h3><p style="color:var(--mut);margin:0">Секретов найдено: '+nsec()+' из '+SC.length+'. Золотая ячейка — секрет коробки: шанс '+SCH*100+'%, даёт +'+SCB*100+'% к доходу. Все обычные предметы коробки: ещё +5%.</p>';
+BN.forEach(function(name,k){var c=g.bc[k]||{},f=0,all=0,body="",n=g.sec[k];BI[k].forEach(function(a,i){a.forEach(function(x){all++;if(c[x[1]])f++;body+=sqr(i,x[0],x[1],c[x[1]])})});
+body+='<div class="sq sec'+(n?" got":"")+'">'+(n?'<span class="n">×'+n+'</span><span class="e">'+SC[k][0]+'</span><small>'+SC[k][1]+'</small>':'<span class="e">❓</span><small>Секрет</small>')+'</div>';
+h+='<h3>'+BE[k]+" "+name+' · '+(f+(n?1:0))+'/'+(all+1)+(f==all?' ✔ +5%':'')+'</h3><div class="ag">'+body+'</div>'});
+return h}
+function pgain(){return Math.max(0,Math.floor(Math.sqrt(g.s/1e6))-g.sp)}
+function rebirth(){if(pgain()<1)return;if(!rr){rr=1;toast("Нажми ещё раз: начать новую карьеру");setTimeout(function(){rr=0;render()},5000);render();return}var gn=pgain();g.sp+=gn;g.pr++;g.m=500*(1+g.sp);g.s=0;g.inv=[];g.ord=[];g.own={};g.home=g.rig="";g.debt=0;g.trip=g.hev=g.off=null;g.cd={};g.bill=g.pt+300;g.u={l:0,m:0,c:0,d:0,a:0};g.bz=[0,0,0,0,0,0,0];g.mk=1;g.won=0;g.bu=null;g.sg={n:5,d:0,dl:g.pt+qT()};g.rv=[50,2000,8e4,3e6,2e8];newQ();rr=0;toast("🔄 "+me()+", новая карьера! +"+gn+" ★ ко всему доходу");save();render()}
+function extraGoal(){return "<h3>Перерождение</h3>"+card("🔄","Новая карьера · ★ "+g.sp,"+"+g.sp*10+"% к доходу и подписчикам · перерождений: "+g.pr+(pgain()?" · получишь +"+pgain()+" ★":g.sp?" · нужно больше подписчиков, чем в прошлой карьере (всего ★ растёт до 78)":" · нужен 1 млн подписчиков"),'<button class="b" data-r="1"'+(pgain()?"":" disabled")+'>'+(rr?"⚠️ Точно?":"Начать")+'</button>')}
+/* ===== Вкладка «Жизнь» ===== */
+/* [id, значок, название, описание, цена, бонус %, {доп}] ; s — даёт мест, n — занимает мест, v — вид места, x — максимум штук, hw — железо */
+var LC=[["biz","💼","Бизнес"],["home","🏠","Жильё"],["gar","🅿️","Гаражи"],["car","🚗","Транспорт"],["pc","🖥️","Компы"],["con","🎮","Приставки"],["tech","📱","Техника"],["room","🛋️","Интерьер"],["style","⌚","Стиль"],["pet","🐾","Питомцы"],["trip","🌴","Отдых"],["lux","💎","Роскошь"]];
+/* разделы каталога по смыслу */
+var LG=[["Заработок",["biz"]],["Дом",["home","room","pet"]],["Для стрима",["pc","tech","con"]],["Транспорт",["car","gar"]],["Образ жизни",["style","trip","lux"]]];
+var VN={c:"гараж",b:"причал",a:"ангар",s:"космодром"};
+var L={
+home:[
+["h1","🛏️","Комната в общежитии","12 м², общая кухня, сосед-скрипач",15e3,1],
+["h2","🏚️","Студия на окраине","24 м², диван, он же кровать и студия",3e5,2],
+["h3","🏢","Однушка в новостройке","40 м², свежий ремонт, домофон работает",4e6,3],
+["h4","🏬","Трёшка в центре","95 м², отдельная комната под стримы",18e6,4],
+["h5","🏡","Загородный дом","220 м², баня, участок 12 соток, навес на 1 машину",45e6,5,{s:1,v:"c"}],
+["h6","🌇","Пентхаус с террасой","350 м², панорамные окна, 2 места в паркинге",25e7,7,{s:2,v:"c"}],
+["h7","🏘️","Вилла у моря","700 м², бассейн, свой пляж, причал для катера",12e8,9,{s:1,v:"b"}],
+["h8","🏰","Старинный замок","60 комнат, ров, призрак в подарок, конюшни под 4 машины",9e9,12,{s:4,v:"c"}],
+["h9","🏝️","Частный остров","Пальмы, лагуна, взлётная полоса и 2 причала",8e10,16,{s:2,v:"b"}],
+["h10","🌕","База на Луне","Купол, оранжерея, вид на Землю",5e13,25]],
+gar:[
+["g1","⛺","Гараж-ракушка","1 место. Ржавая, но своя",6e4,0,{s:1,v:"c",x:3}],
+["g2","🧱","Кирпичный гараж","2 места, смотровая яма",6e5,0,{s:2,v:"c",x:5}],
+["g3","🅿️","Подземный паркинг","5 мест, тёплый пол и камеры",8e6,1,{s:5,v:"c",x:4}],
+["g4","🏎️","Автоангар коллекционера","12 мест, подиум с подсветкой",12e7,2,{s:12,v:"c",x:3}],
+["g5","⚓","Место в яхт-клубе","1 причал",15e6,1,{s:1,v:"b",x:5}],
+["g6","🛩️","Авиационный ангар","1 место для вертолёта или самолёта",9e7,1,{s:1,v:"a",x:5}],
+["g7","🛰️","Личный космодром","1 стартовый стол",2e11,5,{s:1,v:"s",x:2}]],
+car:[
+["c1","🚲","Велосипед","Гараж не нужен",18e3,0.5],
+["c2","🛴","Электросамокат","Гараж не нужен",55e3,0.5],
+["c3","🏍️","Мотоцикл 600 см³","Спортбайк, 120 л.с.",65e4,1,{q:1,v:"c"}],
+["c4","🚗","Lada Vesta","1.6 л, 106 л.с.",18e5,1,{q:1,v:"c"}],
+["c5","🚙","Toyota Camry","2.5 л, 200 л.с.",45e5,2,{q:1,v:"c"}],
+["c6","⚡","Tesla Model S Plaid","Электро, 1020 л.с., до 100 за ~2 с",14e6,3,{q:1,v:"c"}],
+["c7","🚐","Дом на колёсах","Стримы из любой точки страны",16e6,3,{q:1,v:"c"}],
+["c8","🛻","Mercedes-AMG G 63","V8, 585 л.с., тот самый «кубик»",28e6,4,{q:1,v:"c"}],
+["c9","🏎️","Porsche 911 Turbo S","Оппозитная шестёрка, 650 л.с.",35e6,4,{q:1,v:"c"}],
+["c10","🚘","Rolls-Royce Phantom","V12, звёздное небо на потолке",9e7,6,{q:1,v:"c"}],
+["c11","🏁","Bugatti Chiron","W16, 1500 л.с.",45e7,9,{q:1,v:"c"}],
+["c12","🚤","Катер","Нужен причал",9e6,2,{q:1,v:"b"}],
+["c13","🛥️","Яхта 40 метров","Джакузи на палубе. Нужен причал",12e8,8,{q:1,v:"b"}],
+["c14","🚁","Вертолёт","Пробки больше не проблема. Нужен ангар",35e7,7,{q:1,v:"a"}],
+["c15","✈️","Бизнес-джет","14 кресел, спальня. Нужен ангар",6e9,12,{q:1,v:"a"}],
+["c16","🚀","Личная ракета","Первый стрим с орбиты. Нужен космодром",9e11,20,{q:1,v:"s"}]],
+pc:[
+["p1","💾","Офисный старичок","Тянет сапёра и один эфир в 480p",12e3,1,{hw:["Intel Core i3-2120","встроенная Intel HD 2000","4 ГБ DDR3","HDD 500 ГБ","боксовый кулер","300 Вт","CS 1.6 — 100 FPS"]}],
+["p2","🖥️","Бюджетный игровой","Первый нормальный стрим",65e3,2,{hw:["AMD Ryzen 5 5600","GeForce RTX 4060 8 ГБ","16 ГБ DDR4-3200","NVMe SSD 1 ТБ","башенный кулер","600 Вт Bronze","1080p, высокие — 90+ FPS"]}],
+["p3","💻","Игровой ноутбук","Стримы из поездок",16e4,2,{hw:["Intel Core i7-14700HX","GeForce RTX 4070 Laptop 8 ГБ","32 ГБ DDR5","SSD 1 ТБ","две турбины","блок 280 Вт","16″ 240 Гц"]}],
+["p4","🕹️","Стримерский средний","Игра и эфир без лагов",18e4,3,{hw:["AMD Ryzen 7 7800X3D","GeForce RTX 5070 12 ГБ","32 ГБ DDR5-6000","NVMe SSD 2 ТБ","башня с двумя вентиляторами","750 Вт Gold","1440p — 140+ FPS"]}],
+["p5","🌈","Топовый с RGB","Светится ярче лампы",55e4,5,{hw:["AMD Ryzen 7 9800X3D","GeForce RTX 5090 32 ГБ","64 ГБ DDR5-6000","SSD 4 ТБ PCIe 5.0","водянка 360 мм","1200 Вт Platinum","4K — 120+ FPS"]}],
+["p6","🎬","Рабочая станция","Монтаж 8K без перекуров",25e5,6,{hw:["AMD Threadripper 7980X, 64 ядра","2 × RTX 5090 32 ГБ","256 ГБ DDR5 ECC","SSD 16 ТБ","кастомная водянка","2000 Вт","рендер ролика за минуты"]}],
+["p7","🗄️","Домашняя серверная","Своя нейросеть модерирует чат",45e6,9,{hw:["2 × AMD EPYC, 192 ядра","8 ускорителей NVIDIA H100","1,5 ТБ ОЗУ","массив SSD 200 ТБ","жидкостное охлаждение","10 кВт","шумит как самолёт"]}],
+["p8","⚛️","Квантовый компьютер","Вымышленный. Открывает вкладки до того, как нажал",3e12,18,{hw:["1 000 000 кубитов","голографический рендер","память: да","облако в параллельной вселенной","гелиевый криостат","личный реактор","FPS: все сразу"]}]],
+con:[
+["k1","📼","Денди","Картридж «9999 в 1»",2500,0.5,{hw:["8-битный процессор","2 КБ ОЗУ","картриджи","два геймпада и пистолет"]}],
+["k2","🔷","Sega Mega Drive","Ретро-стримы по пятницам",6e3,0.5,{hw:["Motorola 68000, 7,6 МГц","64 КБ ОЗУ","картриджи","16 бит"]}],
+["k3","🍄","Nintendo Switch 2","Дома и в дороге",55e3,1,{hw:["чип NVIDIA","12 ГБ ОЗУ","256 ГБ памяти","экран 7,9″ 120 Гц, до 4K в доке"]}],
+["k4","🎲","Steam Deck OLED","Библиотека Steam в руках",65e3,1,{hw:["APU AMD: Zen 2 + RDNA 2","16 ГБ LPDDR5","SSD 512 ГБ","OLED 7,4″ 90 Гц"]}],
+["k5","🟦","PlayStation 5 Slim","Эксклюзивы по вечерам",6e4,1,{hw:["AMD Zen 2, 8 ядер","GPU RDNA 2, ~10,3 терафлопс","16 ГБ GDDR6","SSD 1 ТБ"]}],
+["k6","🟩","Xbox Series X","Мощный чёрный брусок",65e3,1,{hw:["AMD Zen 2, 8 ядер","GPU RDNA 2, 12 терафлопс","16 ГБ GDDR6","SSD 1 ТБ"]}],
+["k7","🔵","PlayStation 5 Pro","Самая мощная PlayStation",1e5,2,{hw:["AMD Zen 2, 8 ядер","усиленный GPU, апскейл PSSR","16 ГБ GDDR6 + 2 ГБ DDR5","SSD 2 ТБ"]}],
+["k8","🥽","VR-шлем","Зрители смотрят, как ты бьёшь люстру",7e4,2,{hw:["автономный чип","8 ГБ ОЗУ","два контроллера","смешанная реальность"]}],
+["k9","🕹️","Аркадный автомат","Настоящий, с жетонами",35e4,2,{hw:["ЭЛТ-экран","два джойстика","сотни игр","монетоприёмник"]}]],
+tech:[
+["t1","📱","Смартфон","Чтобы читать чат в туалете",25e3,0.5],
+["t2","📲","Флагманский iPhone","Три камеры и титановые понты",15e4,1],
+["t3","🎧","Студийные наушники","Слышно, как скрипит скотч",35e3,0.5],
+["t4","🖥️","OLED-монитор 32″","4K, 240 Гц",12e4,1],
+["t5","📺","Телевизор 98″","Во всю стену",65e4,1],
+["t6","🚁","Съёмочный дрон","Кадры с высоты",22e4,1],
+["t7","📷","Кинокамера","Каждая распаковка как блокбастер",9e5,2],
+["t8","🤖","Домашний робот","Приносит коробки и скотч",75e5,3]],
+room:[
+["r1","🪑","Игровое кресло","Спина говорит спасибо",3e4,0.5],
+["r2","🗄️","Стол с электроподъёмом","Стрим стоя",6e4,0.5],
+["r3","💡","Неоновая подсветка","Фон как у больших",2e4,0.5],
+["r4","☕","Кофемашина","Эфир до утра",9e4,1],
+["r5","🐠","Аквариум на 1000 л","Рыбки набирают свою аудиторию",6e5,1],
+["r6","🎞️","Домашний кинотеатр","Проектор, 12 колонок, попкорн",35e5,2],
+["r7","🏋️","Спортзал дома","Чтобы поднимать тяжёлые посылки",5e6,2],
+["r8","🎳","Свой боулинг","Две дорожки в подвале",3e7,3]],
+style:[
+["s1","👕","Мерч-худи","С твоим ником",5e3,0.5],
+["s2","👟","Коллекционные кроссовки","Не носить, только показывать",8e4,1],
+["s3","🕶️","Дизайнерские очки","Даже ночью",6e4,0.5],
+["s4","🧥","Гардеробная от кутюр","Новый образ на каждый эфир",25e5,2],
+["s5","⌚","Rolex Submariner","Классика",18e5,2],
+["s6","⛓️","Золотая цепь с ником","Весит как системный блок",4e6,2],
+["s7","💍","Часы Richard Mille","Дороже квартиры",45e6,4]],
+pet:[
+["a1","🐹","Хомяк","Крутит колесо за донаты",1500,0.5],
+["a2","🐈","Кот мейн-кун","Спит на клавиатуре",9e4,1],
+["a3","🐕","Пёс корги","Любимец чата",12e4,1],
+["a4","🦜","Говорящий попугай","Повторяет «подпишись!»",35e4,1],
+["a5","🐎","Скаковая лошадь","Живёт в элитной конюшне",8e6,2],
+["a6","🐬","Дельфинарий","Три дельфина и тренер",9e8,5]],
+trip:[
+["v1","🏕️","Поход с палаткой","Влог про комаров",8e3,0.5],
+["v2","🏖️","Отпуск в Сочи","Море и кукуруза",12e4,0.5],
+["v3","🗼","Тур по Европе","Десять стран, сто влогов",7e5,1],
+["v4","🗾","Месяц в Японии","Распаковки из Акихабары",18e5,2],
+["v5","🐧","Экспедиция в Антарктиду","Пингвины подписались",6e6,2],
+["v6","🌊","Погружение в батискафе","Стрим со дна океана",9e7,4],
+["v7","👨‍🚀","Полёт на орбиту","Распаковка в невесомости",5e9,8]],
+lux:[
+["x1","🖼️","Картина на аукционе","Никто не понимает, что на ней",5e7,3],
+["x2","🦖","Скелет тираннозавра","Стоит в холле",2e9,6],
+["x3","⚽","Футбольный клуб","Игроки выходят в твоём мерче",4e10,10],
+["x4","🎢","Парк аттракционов","Горка в форме коробки",3e11,12],
+["x5","🏙️","Собственный город","Главная улица имени тебя",2e13,18],
+["x6","🪐","Планета в аренду","Кольца включены",1e15,30]]};
+var lc="home",LI={};
+Object.keys(L).forEach(function(k){L[k]=L[k].map(function(a){var o=Object.assign({id:a[0],e:a[1],n:a[2],d:a[3],p:a[4],b:a[5],cat:k,x:1},a[6]||{});LI[o.id]=o;return o})});
+/* Где живёт и с чего стримит */
+var H0={id:"h0",p:0,e:"🛋️",n:"Комната у родителей",d:"Ковёр на стене, мама заходит без стука",b:0,cat:"home"},P0={id:"t0",p:0,e:"📞",n:"Старый телефон",d:"Треснутый экран",b:0,cat:"tech",q0:"480p, 20 FPS"};
+LI.h0=H0;LI.t0=P0;
+var RQ={t0:"480p, 20 FPS",t1:"720p, 30 FPS",t2:"1080p, 60 FPS",p1:"480p, 25 FPS",p2:"1080p, 60 FPS",p3:"1080p, 60 FPS",p4:"1440p, 60 FPS",p5:"4K, 60 FPS",p6:"4K, 120 FPS",p7:"8K, 120 FPS",p8:"16K, все FPS сразу"};
+var NH={p6:"h4",p7:"h5",p8:"h9"};
+function hi(id){return id=="h0"?0:+id.slice(1)}
+function isRig(o){return !!RQ[o.id]}
+function home(){if(g.home&&(g.home=="h0"||has(g.home)))return LI[g.home];return best("home")||H0}
+function fits(id,h){return !NH[id]||hi(h.id)>=hi(NH[id])}
+function rig(){var h=home();if(g.rig&&(g.rig=="t0"||has(g.rig))&&fits(g.rig,h))return LI[g.rig];var r=P0;Object.keys(RQ).forEach(function(id){if(has(id)&&fits(id,h)&&RM[id]>RM[r.id])r=LI[id]});return r}
+function use(id){var o=LI[id];if(!o||(id!="h0"&&id!="t0"&&!has(id)))return;if(o.cat=="home"){var old=rig();g.home=id;toast("📦 Переезд: "+o.n+(fits(old.id,o)?"":". "+old.n+" сюда не помещается"))}else{if(!fits(id,home())){toast("Не помещается: нужно жильё «"+LI[NH[id]].n+"» или больше");return}g.rig=id;toast("🔴 Теперь стрим идёт с: "+o.n)}save();render()}
+function scene(){var h=home(),r=rig(),x=[];if(g.u.c)x.push("🎥 камера ур. "+g.u.c);if(g.u.m)x.push("🎙️ микрофон ур. "+g.u.m);if(g.u.l)x.push("💡 лампа ур. "+g.u.l);var dec=Object.keys(g.own).map(function(i){return LI[i]}).filter(function(o){return o&&(o.cat=="room"||o.cat=="pet"||o.cat=="con")}).map(function(o){return o.e}).join(" ");
+return '<div class="scene"><div class="live">'+(offair()?"⛔ ЭФИР ПРЕРВАН":"● В ЭФИРЕ · "+RQ[r.id])+(trip()?' · '+TR[trip().i][0]+' '+TR[trip().i][1]+' +'+TR[trip().i][4]+'%':"")+(g.debt?' · 🧾 долг':"")+'</div><div class="big"><span>'+h.e+'</span><span>'+ava()+'</span><span>'+r.e+'</span></div>'+(dec?'<div class="dec">'+dec+'</div>':"")+'<div><b>'+me()+'</b>'+(PK[g.perk]?' · '+PK[g.perk][0]+' '+PK[g.perk][1]:'')+'</div><div>Живёт: <b>'+h.n+'</b></div><div>Стримит с: <b>'+r.n+'</b></div><small>'+(x.length?x.join(" · "):"Без камеры, микрофона и лампы (их качают в «Студии»)")+'</small>'+qline()+'</div>'}
+function has(id){return g.own[id]||0}
+function lbonus(){var s=0;Object.keys(g.own).forEach(function(id){var o=LI[id];if(!o||!g.own[id]||o.cat=="home"||isRig(o))return;s+=o.b});return s+home().b+rig().b}
+function lm(){var t=trip();return 1+((g.debt?0:lbonus())+(t?TR[t.i][4]:0))/100}
+function slots(v){var t=0,u=0;Object.keys(g.own).forEach(function(id){var o=LI[id];if(!o||o.v!=v)return;t+=(o.s||0)*g.own[id];u+=(o.q||0)*g.own[id]});return{t:t,u:u,f:t-u}}
+function lprice(o){return Math.round(o.p*Math.pow(1.3,has(o.id)))}
+function lsellv(o){return Math.round(o.p*Math.pow(1.3,has(o.id)-1)*.6)}
+function lblock(o){if(o.q&&slots(o.v).f<o.q)return"Нет места: нужен "+VN[o.v];return""}
+function lbuy(id){var o=LI[id];if(!o||has(id)>=o.x||lblock(o)||g.m<lprice(o))return;g.m-=lprice(o);var h0=home().id,r0=rig().id;g.own[id]=has(id)+1;if(o.cat=="home"&&hi(id)>hi(h0))g.home=id;else if(o.cat=="home")g.home=h0;if(isRig(o)&&fits(id,home())&&RM[id]>RM[r0])g.rig=id;else if(isRig(o))g.rig=r0;lsl="";save();toast(o.e+" Куплено: "+o.n);ch.push("💬 "+vnm()+": ого, "+me()+" берёт «"+o.n+"»! "+pk(EJ));ch=ch.slice(-100);g.c2=ch;if(o.p>=1e6){confetti();beep(3)}render()}
+var lsl="";
+function lsell(id){var o=LI[id];if(!o||!has(id))return;if(o.s&&slots(o.v).f<o.s){toast("Сначала продай транспорт: он останется без места");return}if(lsl!=id){lsl=id;render();setTimeout(function(){if(lsl==id){lsl="";if(T=="life")render()}},4000);return}var v=lsellv(o);g.m+=v;g.own[id]--;if(!g.own[id])delete g.own[id];lsl="";save();toast("Продано: "+o.n+" за "+fm(v)+" ₽");win();render()}
+function best(k){var r=null;L[k].forEach(function(o){if(has(o.id)&&(!r||o.p>r.p))r=o});return r}
+function biz(){var h="";h+="<p style=\"color:var(--mut);margin:0 0 8px\">Приносят доход каждую секунду.</p>";BZ.forEach(function(b,i){h+=card(b[1],b[0]+" × "+g.bz[i],"+"+fm(b[2]/PB[i]*am())+" ₽/с за штуку",'<button class="b" data-z="'+i+'"'+(g.m<zc(i)?" disabled":"")+'>'+fm(zc(i))+" ₽</button>")});return h}
+function life(){var h="<h3>Жизнь: "+me()+"</h3>"+scene()+billCard()+"<div class=\"sg\">";[["car","Транспорт","пешком"],["con","Приставка","нет"]].forEach(function(r){var b=best(r[0]);h+='<div class="sc"><span>'+(b?b.e:"➖")+'</span><b class="ln">'+(b?b.n:r[2])+'</b><small>'+r[1]+'</small></div>'});h+="</div>";
+var sl=["c","b","a","s"].map(function(v){var s=slots(v),i={c:"🅿️ Гараж",b:"⚓ Причал",a:"🛩️ Ангар",s:"🛰️ Космодром"}[v];return i+": "+s.u+"/"+s.t}).join(" · ");
+h+='<p style="margin:10px 0 4px"><b class="ok">Бонус от покупок: +'+lbonus()+'% к доходу</b></p><small style="color:var(--mut)">'+sl+'</small><br><small style="color:var(--mut)">🧾 Расходы: '+fm(upkeep())+' ₽ каждые 5 мин эфира'+(upkeep()?', следующий счёт через '+left(g.bill||g.pt+BP):"")+'</small>'+trips()+'<h3>Мои владения</h3>';
+LG.forEach(function(gr){h+='<div class="grp">'+gr[0]+'</div><div class="cats">';gr[1].forEach(function(id){var c=LC.find(function(x){return x[0]==id}),bz=id=="biz",n=bz?g.bz.filter(function(x){return x>0}).length:L[id].filter(function(o){return has(o.id)}).length;h+='<button class="b'+(lc==id?"":" alt")+'" data-lc="'+id+'" aria-pressed="'+(lc==id)+'"><span>'+c[1]+'</span>'+c[2]+' <small>'+n+"/"+(bz?BZ.length:L[id].length)+'</small></button>'});h+="</div>"});
+h+='<h3>'+LC.find(function(x){return x[0]==lc})[2]+'</h3>';
+if(lc=="home")h+='<p style="color:var(--mut);margin:0 0 8px">Бонус даёт только жильё, где стример живёт.</p>';if(lc=="pc"||lc=="tech")h+='<p style="color:var(--mut);margin:0 0 8px">Для стрима выбирается одно устройство: телефон или компьютер. Бонус даёт только оно.</p>';
+if(lc=="car")h+='<p style="color:var(--mut);margin:0 0 8px">Машинам и мотоциклу нужен гараж, катерам причал, авиации ангар, ракете космодром.</p>';
+var HW6=["Процессор","Видеокарта","Память","Накопитель","Охлаждение","Блок питания","Тянет"],HW4=["Процессор","Графика / память","Память / носитель","Особенности"];
+if(lc=="biz")return h+biz();var list=lc=="home"?[H0].concat(L.home):lc=="tech"?[P0].concat(L.tech):L[lc];list.forEach(function(o){var free=o.id=="h0"||o.id=="t0";if(free){var cu=(o.id=="h0"?home():rig()).id==o.id;h+=card(o.e,o.n+(cu?' <span class="ok">● сейчас</span>':""),o.d+(o.q0?"<br>Эфир: "+o.q0:"")+"<br>подписчики ×1",cu?"":'<button class="b alt" data-lu="'+o.id+'">'+(o.id=="h0"?"Вернуться":"Стримить")+'</button>',"lf");return}var n=has(o.id),full=n>=o.x,bl=lblock(o),p=lprice(o),sub=o.d+"<br>"+(full?"":"<b>"+fm(p)+" ₽</b> · ")+(o.b?"+"+o.b+"%"+(o.cat=="home"||isRig(o)?" к доходу":""):"без бонуса")+(RM[o.id]||HM[o.id]?" · <b>подписчики "+qx(RM[o.id]||HM[o.id])+"</b>":"")+(o.s?" · мест: "+o.s+" ("+VN[o.v]+")":"");
+if(o.hw){var names=o.cat=="pc"?HW6:HW4;sub+='<span class="hw">'+o.hw.map(function(v,i){return"<span><i>"+names[i]+":</i> "+v+"</span>"}).join("")+"</span>"}
+if(RQ[o.id])sub+="<br>Эфир: "+RQ[o.id];if(NH[o.id])sub+="<br>Помещается начиная с: "+LI[NH[o.id]].n;var ub="";if(n&&(o.cat=="home"||isRig(o))){if((o.cat=="home"?home():rig()).id==o.id)sub+='<br><span class="ok">● '+(o.cat=="home"?"Стример живёт здесь":"Стрим идёт с этого")+"</span>";else ub='<button class="b" data-lu="'+o.id+'"'+(isRig(o)&&!fits(o.id,home())?" disabled":"")+'>'+(o.cat=="home"?"Переехать":"Стримить")+"</button>"}
+if(!full&&bl)sub+='<br><span class="warn">'+bl+'</span>';
+var btn='<div class="bb">'+ub+(full?"":'<button class="b" data-lb="'+o.id+'"'+(bl||g.m<p?" disabled":"")+'>Купить</button>')+(n?'<button class="b alt" data-ls="'+o.id+'">'+(lsl==o.id?"Точно? +"+fm(lsellv(o)):"Продать")+'</button>':"")+"</div>";
+h+=card(o.e,o.n+(n?' <span class="ok">✔'+(o.x>1?" ×"+n+"/"+o.x:"")+"</span>":""),sub,btn,"lf")});
+return h}
+/* ===== Расходы, выездные стримы, события дома ===== */
+var BP=300,RATE={home:.002,gar:.001,car:.002,pet:.003,lux:.001};
+function upkeep(){var s=0;Object.keys(g.own).forEach(function(id){var o=LI[id];if(o&&RATE[o.cat])s+=o.p*RATE[o.cat]*g.own[id]});return Math.round(s)}
+function payBill(){if(!g.debt||g.m<g.debt)return;g.m-=g.debt;g.debt=0;g.bill=g.pt+BP;save();toast("🧾 Долг оплачен, бонусы снова работают");render()}
+function own(ids){return ids.some(function(i){return has(i)})}
+/* значок, название, что нужно, подсказка, бонус %, длительность, перезарядка, цена */
+var TR=[["🚶","Стрим с улицы",function(){return true},"",8,60,240,0],
+["🚗","Стрим из машины",function(){return own(["c4","c5","c6","c8","c9","c10","c11"])},"любая машина",15,90,300,3e3],
+["🚐","Автопутешествие",function(){return has("c7")},"дом на колёсах",25,120,420,4e4],
+["🌴","Влог из поездки",function(){return L.trip.some(function(o){return o.id!="v7"&&has(o.id)})},"любая поездка из «Отдыха»",30,120,480,15e4],
+["🛥️","Вечеринка на яхте",function(){return has("c13")},"яхта",50,120,600,15e6],
+["👨‍🚀","Стрим с орбиты",function(){return has("v7")||has("c16")},"полёт на орбиту или своя ракета",100,90,900,2e8]];
+function trip(){var t=g.trip;return t&&t.end>g.pt?t:null}
+/* ===== на выезде вместо распаковок подписчики идут сами: каждые TRP секунд — «кадр» с ожидаемым приростом одной распаковки ===== */
+var TRP=10,TRC=["какие виды, это просто сказка","снимай ещё, не останавливайся","а где это? хочу туда тоже","оператор, ты лучший","подписался из-за этого кадра","вот это настоящий контент","ждём следующий выезд","такой вайб, даже завидно"];
+function tripGain(){var k=Math.floor(lvl()/2),e=0,i;for(i=0;i<5;i++)e+=W[i]/100*SUB[i];var x=SPD*e*(1+.2*g.u.l)*(1+k*.3)*(1+Math.pow(g.s,.8)/200)*(1-.9*g.s/CAP)*pm()*sm()*period().m*(.7+Math.random()*.6);return Math.max(0,Math.min(Math.max(1,Math.round(x)),Math.round(CAP-g.s)))}
+function tripTick(){var t=trip();if(!t)return;t.tk=(t.tk||0)+1;if(t.tk%TRP)return;var x=tripGain();if(x<1)return;g.s+=x;t.gs=(t.gs||0)+x;ch.push(cmt(null,1).replace("👤","📍"));ch=ch.slice(-100);g.c2=ch;if((T=="live"||T=="life")&&!cur)render()}
+function go(i){var t=TR[i];g.cd=g.cd||{};if(!t||!t[2]()||trip()||(g.cd[i]||0)>g.pt||g.m<t[7])return;g.m-=t[7];inb("go");g.trip={i:i,end:g.pt+t[5]};g.cd[i]=g.pt+t[6];save();toast(t[0]+" "+t[1]+": +"+t[4]+"% на "+t[5]+" с");chat(3);render()}
+/* события: значок, текст, когда бывает, [кнопка, цена в долях, подписчики +/-, ответ] x2 */
+function hn(){return hi(home().id)}
+var HE=[
+["👩","Мама заходит в кадр с тарелкой супа",function(){return hn()==0},["Познакомить с чатом",0,2,"Чат обожает маму"],["Выгнать из кадра",0,-1,"Чат обиделся за маму"]],
+["🔨","Сосед стучит по батарее",function(){return hn()<=4},["Занести ему пирог",1,1,"Сосед подписался"],["Стучать в ответ",0,-1,"Эфир превратился в концерт на трубах"]],
+["💡","Отключили свет посреди эфира",function(){return hn()<=6},["Купить генератор",2,2,"Стрим спасён"],["Сидеть при свечах",0,0,"Атмосферно, но темно"]],
+["🚿","Сосед сверху затопил комнату",function(){return hn()>=1&&hn()<=4},["Срочный ремонт",2,0,"Сухо и чисто"],["Стримить в тазике",0,1,"Клип разлетелся по сети"]],
+["🐈","Кот выдернул провод из роутера",function(){return has("a2")},["Купить защиту для проводов",1,0,"Кот ищет новую цель"],["Показать виновника крупным планом",0,3,"Кот стал звездой"]],
+["🐕","Корги утащил посылку",function(){return has("a3")},["Выкупить за лакомство",1,1,"Сделка состоялась"],["Устроить погоню в эфире",0,2,"Лучший момент недели"]],
+["🦜","Попугай выкрикнул в эфире пароль от Wi-Fi",function(){return has("a4")},["Сменить пароль",1,0,"Теперь он учит новый"],["Посмеяться с чатом",0,1,"Соседи благодарят"]],
+["🚗","На твоей машине появилась царапина",function(){return slots("c").u>0},["Отдать в сервис",2,0,"Блестит как новая"],["Снять об этом влог",0,1,"Зрители сочувствуют"]],
+["👻","Замковый призрак лезет в кадр",function(){return home().id=="h8"},["Позвать охотников за привидениями",2,0,"Призрак взял отпуск"],["Сделать соведущим",0,4,"Рейтинги взлетели"]],
+["🏴‍☠️","К острову причалили «пираты»-фанаты",function(){return home().id=="h9"},["Устроить им приём",2,4,"Они в восторге"],["Поднять мост",0,-1,"Фанаты уплыли грустные"]],
+["🎁","Курьер перепутал адрес и оставил лишнюю посылку",function(){return true},["Вернуть владельцу",0,2,"Чат ценит честность"],["Помочь курьеру найти адрес",0,1,"Курьер передаёт привет"]],
+/* ===== новые события: добавлять только в конец, номера 2, 3, 4 завязаны на BLK и KEEP. Пятый элемент кнопки: [шанс, подписчики, ответ] — «рискованный» исход ===== */
+["👩","Мама просит выключить свет: «Пора спать!»",function(){return hn()==0},["Объяснить, что это работа",0,1,"Мама поняла, чат смеётся"],["Послушаться и выключить",0,-1,"Эфир оборвался на полуслове"]],
+["👨","Папа учит распаковывать «правильно»",function(){return hn()==0},["Дать ему нож для скотча",0,2,"Папа — новая звезда чата"],["Попросить не мешать",0,-1,"Папа обиделся, чат тоже"]],
+["👵","Бабушка звонит и спрашивает, что за коробки",function(){return hn()<=3},["Показать бабушку в кадре",0,3,"Бабушка собрала лайки"],["Не брать трубку",0,-1,"Бабушка перезвонила шесть раз"]],
+["😡","Хейтер пишет: «Это всё постановка!»",function(){return lvl()>=2},["Спокойно ответить фактами",0,1,"Чат оценил выдержку"],["🎲 Устроить разнос хейтеру",0,-2,"Хейтер собрал армию",[.4,3,"Разнос стал мемом, чат в восторге"]]],
+["🧾","Хейтеры требуют доказать, что предметы настоящие",function(){return lvl()>=3},["Показать чеки и накладные",1,1,"Скептики замолчали"],["Игнорировать",0,-2,"Скептики объединились"]],
+["🎥","Блогер-конкурент выпустил «разоблачение» про тебя",function(){return lvl()>=4},["🎲 Снять ответку",1,3,"Ответка зашла, все на твоей стороне",[.35,-2,"Ответка не зашла, над тобой посмеялись"]],["Промолчать",0,-1,"Тишина выглядит как признание"]],
+["🤖","Тролль завалил чат спамом",function(){return lvl()>=1},["Забанить тролля",0,1,"Чат стал чище"],["Сделать вид, что не видишь",0,-1,"Зрители ушли от спама"]],
+["🤡","Зритель просит сделать смешное лицо",function(){return lvl()>=1},["🎲 Сделать",0,2,"Скриншот разлетелся по сети",[.3,-2,"Скриншот ушёл в мемы со злыми подписями"]],["Отказаться",0,0,"Скучно, но спокойно"]],
+["📼","Кто-то нашёл твой старый пафосный ролик",function(){return lvl()>=3},["Посмеяться над собой",0,2,"Чат любит самоиронию"],["Удалить и сделать вид",0,-2,"Хейтеры нашли архив"]],
+["🔨","Хейтеры жалуются платформе на шумный эфир",function(){return hn()<=4&&lvl()>=2},["Купить шумоизоляцию",2,0,"Жалобы закрыты"],["Игнорировать",0,-2,"Платформа понизила охваты"]],
+["🔥","Распаковка попала в рекомендации",function(){return lvl()>=2},["Закрепить лучший комментарий",0,3,"Комментарии потеплели"],["Выключить комментарии",0,-1,"Хейтеры шумят в другом месте"]],
+["🧐","Хейтер нашёл ошибку в описании предмета",function(){return lvl()>=2},["Признать и поправить",0,1,"Честность побеждает"],["🎲 Спорить до конца",0,-2,"Хейтер выиграл спор",[.3,3,"Ты выиграл спор, чат аплодирует"]]],
+["💸","Хейтеры называют тебя «богачом без таланта»",function(){return lvl()>=8},["Ответить шуткой",0,1,"Чат оценил юмор"],["Показать банковский счёт",0,-3,"Стало только хуже"]],
+["⭐","Знаменитость упомянула тебя в эфире",function(){return lvl()>=6},["Поблагодарить в эфире",0,3,"Аудитория знаменитости заглянула к тебе"],["Сделать вид, что не заметил",0,0,"Шанс упущен"]],
+["🎤","Начинающий стример просит совместный рейд",function(){return lvl()>=3},["Сделать рейд",1,3,"Его зрители теперь твои"],["Отказать",0,0,"Каждый сам за себя"]],
+["🍕","Курьер с едой попал в кадр",function(){return true},["Угостить зрителей",1,2,"Чат объелся виртуальной пиццей"],["Закрыть дверь",0,0,"Пицца остыла"]]];
+/* происшествия, при которых нельзя распаковывать: номер события в HE -> [значок и причина, сколько секунд длится, если не устранить] */
+var BLK={2:["💡 Нет света",60],3:["🚿 Комнату затопило",30],4:["🔌 Нет интернета",30]};
+/* после каких ответов проблема остаётся: свечи и показ кота её не чинят, а в тазике стримить можно */
+var KEEP={2:1,4:1};
+function blk(){if(g.hev&&BLK[g.hev.i])return{why:BLK[g.hev.i][0],end:g.hev.end};if(g.off&&g.off.end>g.pt&&BLK[g.off.i])return{why:BLK[g.off.i][0],end:g.off.end};return null}
+function cut_off(i){g.off={i:i,end:g.pt+BLK[i][1]}}
+/* эфир прерван: проблема дома и стример не в отъезде. Донаты, реклама, чат и коллаборации не работают */
+function offair(){return!!blk()&&!trip()}
+function nobox(){return!!(trip()||blk())}
+function evUnit(){return Math.round(Math.max(300,Math.min(inc()*60+home().p*.001,g.m*.05+300)))}
+function evSubs(){var l=lvl();return Math.round(10+Math.min(g.s*.01,Math.max(0,TH[Math.min(l+1,19)]-TH[l])*.03))}
+function spawnEv(){var a=[];HE.forEach(function(e,i){if(e[2]()&&i!=g.lastEv)a.push(i)});if(!a.length)return;var i=pk(a);g.lastEv=i;g.hev={i:i,end:g.pt+60,u:evUnit()};toast(HE[i][0]+" Дома что-то случилось, загляни в «Эфир»")}
+function answer(n){var v=g.hev;if(!v)return;var c=HE[v.i][3+n],cost=c[1]*v.u;if(g.m<cost){toast("Не хватает денег");return}g.m-=cost;var rg=c[4]&&Math.random()<c[4][0]?c[4]:null,d=(rg?rg[1]:c[2])*evSubs(),t="";if(d>0){d=Math.min(Math.round(d*SPD),CAP-g.s);g.s+=d;t=" +"+fm(d)+" подп."}else if(d<0){var x=loseSubs(-d);if(x)t=" −"+fm(x)+" подп."}if(KEEP[v.i]===n)cut_off(v.i);g.hev=null;save();toast((rg?rg[2]:c[3])+t);win();render()}
+function lifeTick(){var ch_=0;if(!g.bill||g.bill-g.pt>BP)g.bill=g.pt+BP;
+if(g.pt>=g.bill){g.bill=g.pt+BP;var u=upkeep();if(u&&!g.debt){if(g.m>=u){g.m-=u;toast("🧾 Расходы на жизнь: −"+fm(u)+" ₽")}else{g.debt=u;toast("🧾 Нечем платить по счетам: бонус покупок отключён")}ch_=1}}
+if(g.trip&&g.trip.end<=g.pt){var gt=g.trip.gs||0;g.trip=null;toast("🏠 Выездной стрим окончен"+(gt?": +"+fm(gt)+" подп.":""));ch_=1}
+if(g.hev&&g.hev.end<=g.pt){if(BLK[g.hev.i])cut_off(g.hev.i);g.hev=null;ch_=1}if(g.off&&g.off.end<=g.pt){g.off=null;ch_=1;toast("✅ Всё починилось, можно распаковывать")}
+if(!g.nev||g.nev-g.pt>150)g.nev=g.pt+45;
+if(g.pt>=g.nev&&!g.hev&&!cur){g.nev=g.pt+90+Math.floor(Math.random()*60);spawnEv();ch_=1}
+if(!cur){if(ch_&&(T=="live"||T=="life"))render();document.querySelectorAll("[data-left]").forEach(function(e){e.textContent=tl(+e.dataset.left)})}}
+function left(t){return'<span data-left="'+t+'">'+tl(t)+"</span>"}
+function evCard(){var v=g.hev;if(!v)return"";var e=HE[v.i];return '<div class="evc"><b>'+e[0]+" "+e[1]+'</b><small>'+(BLK[v.i]?"⛔ Эфир прерван, пока не решено. ":"")+'Осталось '+left(v.end)+'</small><div class="row">'+[0,1].map(function(n){var c=e[3+n],p=c[1]*v.u;return'<button class="b'+(n?" alt":"")+'" data-ea="'+n+'"'+(g.m<p?" disabled":"")+'>'+c[0]+(p?" · "+fm(p)+" ₽":"")+"</button>"}).join("")+"</div></div>"}
+function billCard(){return g.debt?card("🧾","Долг по счетам: "+fm(g.debt)+" ₽","Пока не оплачен, бонус покупок не работает",'<button class="b" data-bill="1"'+(g.m<g.debt?" disabled":"")+'>Оплатить</button>'):""}
+function trips(){var a=trip(),h="<h3>Выездные стримы</h3><p style=\"color:var(--mut);margin:0 0 8px\">Вместо распаковок: бонус к доходу, а подписчики идут сами каждые "+TRP+" с.</p>";g.cd=g.cd||{};TR.forEach(function(t,i){var ok=t[2](),cd=(g.cd[i]||0)>g.pt,on=a&&a.i==i,sub='<span class="kv"><span class="g">📈 +'+t[4]+'% к доходу</span><span>⏱ '+t[5]+' с</span><span>🔁 пауза '+t[6]+' с</span><span class="'+(t[7]?"a":"")+'">💰 '+(t[7]?fm(t[7])+" ₽":"бесплатно")+'</span></span><span class="kv"><span>👥 подписчики каждые '+TRP+' с</span></span>';if(!ok)sub+='<span class="st">🔒 Нужно: '+t[3]+"</span>";else if(on)sub+='<span class="st on">● Идёт · ещё '+left(a.end)+" · +"+fm(a.gs||0)+" подп.</span>";else if(cd)sub+='<span class="st cd">⏳ Перерыв '+left(g.cd[i])+"</span>";else sub+='<span class="st rd">✓ Готов к выезду</span>';h+=card(t[0],t[1],sub,ok&&!on?'<button class="b" data-go="'+i+'"'+(a||cd||g.m<t[7]?" disabled":"")+'>В путь</button>':"",ok?(on?"act":""):"lk")});return h}
+/* ===== Баланс подписчиков: устройство и жильё. Числа можно менять ===== */
+var RM={t0:1,p1:1.1,t1:1.15,t2:1.35,p2:1.4,p3:1.45,p4:1.6,p5:1.9,p6:2.1,p7:2.3,p8:2.5};
+var HM={h0:1,h1:1.05,h2:1.1,h3:1.18,h4:1.25,h5:1.32,h6:1.4,h7:1.5,h8:1.7,h9:1.85,h10:2};
+/* [с какого уровня, минимум для устройства, минимум для жилья] — чего ждёт аудитория */
+var WANT=[[4,"t1","h1"],[7,"p2","h2"],[10,"p4","h4"],[13,"p5","h6"],[16,"p6","h8"]],PEN=.7;
+function want(){var r=null;WANT.forEach(function(w){if(lvl()>=w[0])r=w});return r}
+function lacks(){var w=want(),a=[];if(!w)return a;if(RM[rig().id]<RM[w[1]])a.push("устройство уровня «"+LI[w[1]].n+"» или лучше");if(HM[home().id]<HM[w[2]])a.push("жильё «"+LI[w[2]].n+"» или лучше");return a}
+function qm(){var q=RM[rig().id]*HM[home().id];if(g.debt)q=Math.min(q,1);return q*Math.pow(PEN,lacks().length)}
+function sm(){var t=trip(),other=g.debt?0:lbonus()-home().b-rig().b;return(1+(other+(t?TR[t.i][4]:0))/100)*qm()}
+function qx(v){return"×"+(Math.round(v*100)/100).toString().replace(".",",")}
+function qline(){var a=lacks();return'<div class="q">👥 Подписчики за распаковку: <b>'+qx(qm())+'</b><small>устройство '+qx(RM[rig().id])+" · жильё "+qx(HM[home().id])+(g.debt?" · из-за долга не выше ×1":"")+"</small>"+(a.length?'<small class="warn">Аудитория ждёт большего, штраф '+qx(Math.pow(PEN,a.length))+". Нужно: "+a.join("; ")+"</small>":"")+"</div>"}
+/* ===== Игровые часы и доставка. 1 секунда эфира = 1 игровая минута, сутки = 24 минуты ===== */
+/* часы идут и пока игра закрыта, чтобы посылки продолжали ехать */
+if(!g.t0)g.t0=Date.now()-g.pt*1000;
+function clk(){return 480+Math.floor((Date.now()-g.t0)/1000)}
+function hh(m){m=((m%1440)+1440)%1440;return("0"+Math.floor(m/60)).slice(-2)+":"+("0"+m%60).slice(-2)}
+function hour(){return Math.floor(clk()%1440/60)}
+function period(){var h=hour();if(h>=6&&h<12)return{e:"🌅",n:"Утро",m:1};if(h>=12&&h<18)return{e:"☀️",n:"День",m:1};if(h>=18&&h<23)return{e:"🌆",n:"Вечер",m:1.3};return{e:"🌙",n:"Ночь",m:.8}}
+function clockLine(){var p=period();return"<span>День "+(Math.floor(clk()/1440)+1)+" · "+hh(clk())+"</span><span>"+p.e+" "+p.n+(p.m!=1?" · 👥 "+qx(p.m):"")+"</span>"}
+var MAIL=[12,20];
+function nextAt(hours){var c=clk(),day=Math.floor(c/1440);for(var d=day;;d++)for(var i=0;i<hours.length;i++){var t=d*1440+hours[i]*60;if(t>=c+60)return t}}
+function nightOpen(){var h=hour();return h>=20||h<4}
+/* значок, название, множитель цены */
+var DV=[["🛵","Курьер",1],["📮","Почта",.8],["🚁","Дрон",1.4],["🌙","Ночной рейс",1.9]];
+var HEAVY=11,FAST=10; /* с какой коробки дрон не берёт; сколько первых коробок приезжают быстро */
+/* срок курьера в игровых минутах (= секундах) для каждой коробки */
+function base(k){return[60,90,120,180,200,220,240,360,360,360,360][k]||600}
+function newbie(){return g.oc+g.ord.length<FAST}
+function night(){var h=hour();return h>=23||h<6}
+function cut(){return 1-.04*g.u.d}
+function dsec(k,i){if(newbie())return 5;return Math.round(base(k)*cut()*(i==2?.25:night()?1.5:1))}
+function dvi(){var i=g.dv||0;return i==3&&!nightOpen()?0:i}
+function dp(k){return Math.round(bq(k)*DV[dvi()][2])}
+function canShip(k){return!(dvi()==2&&k>=HEAVY)}
+function mkOrder(k){var i=dvi(),now=Date.now(),o={k:k,v:i,s:now};
+if(i==0||i==2)o.at=now+dsec(k,i)*1000;else{o.gt=nextAt(i==1?MAIL:[7]);if(i==3)o.l=1;o.at=g.t0+(o.gt-480)*1000}
+if(i!=3&&!(newbie()&&i!=1)&&Math.random()<.15)o.ev={t:now+(o.at-now)*(.3+Math.random()*.4),x:i==1?Math.floor(Math.random()*2):Math.floor(Math.random()*3)};return o}
+/* происшествия в пути: значок, текст, во сколько раз меняется остаток */
+var TE=[["🛃","задержали на таможне",1.5],["🗺️","курьер заблудился",1.3],["⚡","курьер приехал раньше и получил чаевые",0]];
+function transit(){var now=Date.now(),re=0;g.ord.forEach(function(o){if(!o.ev||o.ev.t>now)return;var x=o.ev.x,e=TE[x],rest=Math.max(0,o.at-o.ev.t);o.at=Math.round(o.ev.t+rest*e[2]);o.note=e[0]+" "+e[1];if(x==2){var tip=Math.min(Math.floor(g.m),Math.round(bq(o.k)*.05));g.m-=tip;if(tip)o.note+=" "+fm(tip)+" ₽"}if(o.gt)o.gt=480+Math.round((o.at-g.t0)/1000);delete o.ev;re=1;if(o.at>now)toast(o.note+": "+BN[o.k]);else toast(o.note)});if(re)save();return re}
+function mmss(s){s=Math.max(0,Math.round(s));var h=Math.floor(s/3600),m=Math.floor(s%3600/60);return(h?h+":"+("0"+m).slice(-2):m)+":"+("0"+s%60).slice(-2)}
+function prog(a,s){var now=Date.now();return a<=now?1:Math.max(0,Math.min(1,(now-s)/Math.max(1,a-s)))}
+var STG=["Склад","В пути","Сортировка","У двери"];
+function stg(p){return p<.15?0:p<.7?1:p<.9?2:3}
+function stat(a,s){var l=Math.ceil((a-Date.now())/1000);return l>0?STG[stg(prog(a,s))]+" · осталось "+mmss(l):"Доставлено!"}
+function track(o){var s=o.s||o.at-5000,p=prog(o.at,s),n=p>=1?4:stg(p);return eta(o)+(o.note?'<br><span class="note">'+o.note+'</span>':"")+'<br><span data-at="'+o.at+'" data-st="'+s+'">'+stat(o.at,s)+'</span><span class="trk"><i style="width:'+p*100+'%"></i></span><span class="stg">'+STG.map(function(t,i){return'<b class="'+(i<=n?"on":"")+'">'+t+"</b>"}).join("")+"</span>"}
+function updTrack(e){var a=+e.dataset.at,s=+e.dataset.st,p=prog(a,s),n=p>=1?4:stg(p),b=e.nextElementSibling;e.textContent=stat(a,s);b.firstChild.style.width=p*100+"%";[].forEach.call(b.nextElementSibling.children,function(c,i){c.className=i<=n?"on":""})}
+function dvText(k){var i=dvi();if(!canShip(k))return"дрон не поднимет";if(i==0||i==2)return"ждать "+mmss(dsec(k,i));var t=nextAt(i==1?MAIL:[7]);return"прибудет в "+hh(t)+" (ждать "+mmss(t-clk())+")"}
+function dvBar(){var i=dvi(),info=["Срок зависит от коробки. Ночью с 23:00 до 06:00 в 1,5 раза дольше.","Дешевле на 20%. Два рейса в день: в 12:00 и 20:00.","Дороже на 40%, в 4 раза быстрее курьера. Тяжёлые коробки (с «Грузового корабля») не берёт.","Заказ с 20:00 до 04:00, приезжает к 07:00. Дороже на 90%, но у каждой коробки две попытки на редкость: берётся лучшая."][i];
+return'<div class="chips">'+DV.map(function(d,j){return'<button class="b'+(i==j?"":" alt")+'" data-dv="'+(j+1)+'"'+(j==3&&!nightOpen()?" disabled":"")+'>'+d[0]+" "+d[1]+"</button>"}).join("")+'</div><p style="color:var(--mut);margin:0 0 10px;font-size:14px">'+info+(nightOpen()?"":" Ночной рейс откроется в 20:00.")+(newbie()&&i!=1&&i!=3?" Первые "+FAST+" коробок приезжают за 5 секунд.":"")+" Посылки едут, даже когда игра закрыта.</p>"}
+function setDv(j){g.dv=j;save();render()}
+function eta(o){return DV[o.v||0][0]+" "+DV[o.v||0][1]+(o.gt?" · прибытие в "+hh(o.gt):"")}
+/* запас времени на задания: доставка партиями по 5 коробок */
+function extra(n,k){return Math.ceil(n/5)*Math.round(base(k||0)*1.5)}
+var lastH=-1;
+function clockTick(){var re=transit(),h=hour();if(h!=lastH){if(lastH>=0){if(h==18)toast("🌆 Вечер: прайм-тайм, подписчики ×1,3 до 23:00");else if(h==20)toast("🌙 Открыт приём на ночной рейс");re=1}lastH=h}
+if(re&&!cur&&(T=="shop"||T=="live"))render()}
+/* перенос старых тем в новый список: купленные сохраняются */
+if(!g.v5){if(g.q)g.q.rs=Math.round(g.q.rs*SPD);g.v5=1}
+if(!g.v6){g.sec=g.sec||{};g.bc=g.bc||{};g.inv.forEach(function(x){var k=x.k||0;g.bc[k]=g.bc[k]||{};g.bc[k][x.n]=(g.bc[k][x.n]||0)+1});g.v6=1}
+if(!g.v4){var OM=[0,8,11,12,13];g.tu=g.tu.map(function(i){return OM[i]||0});g.th=OM[g.th]||0;if(g.tu.indexOf(0)<0)g.tu.push(0);g.v4=1}
 applyTh();
 var rq=0;
 function reset(){if(!rq){rq=1;toast("Нажми ещё раз, чтобы стереть весь прогресс");setTimeout(function(){rq=0;render()},5000);render();return}window.dead=1;try{localStorage.removeItem("unbox2")}catch(e){}location.reload()}
+/* доход бизнесов, пока игра закрыта или свёрнута */
+var OFF=.25,OFFMAX=4*3600;
+function offline(){var n=Date.now(),gap=g.seen?(n-g.seen)/1000:0;g.seen=n;if(gap<5)return;var t=g.trip;g.trip=null;var a=Math.round(inc()*Math.min(gap,OFFMAX)*OFF);g.trip=t;if(!(a>0))return;g.m+=a;if(gap>=60)toast("💤 "+(g.name?me()+", пока":"Пока")+" тебя не было, бизнесы заработали "+fm(a)+" ₽");save()}
 function visit(){var n=Date.now(),d=new Date().toDateString();if(n-g.la>18e5)g.st++;g.la=n}
-function stats(){var m=Math.floor(g.pt/60),t=m>=60?Math.floor(m/60)+" ч "+m%60+" мин":m+" мин";var r=[["📅","Дней отработано",g.wk],["🎬","Стримов проведено",g.st],["⏱️","Время в эфире",t],["📦","Распаковок",fm(g.oc)],["🏅","Лучшая находка",g.oc?RN[g.br]:"—"]];return '<div class="sg">'+r.map(function(x){return '<div class="sc"><span>'+x[0]+'</span><b>'+x[2]+'</b><small>'+x[1]+'</small></div>'}).join("")+'</div><small style="color:var(--mut)">Подработка = 1 отработанный день. Время в эфире считается, пока игра открыта. Новый эфир — заход после перерыва больше 30 минут.</small>'}
+function stats(){var m=Math.floor(g.pt/60),t=m>=60?Math.floor(m/60)+" ч "+m%60+" мин":m+" мин";var r=[["📅","Дней отработано",g.wk],["🎬","Стримов проведено",g.st],["⏱️","Время в эфире",t],["📦","Распаковок",fm(g.oc)],["🏅","Лучшая находка",g.oc?RN[g.br]:"—"]];return '<div class="sg">'+r.map(function(x){return '<div class="sc"><span>'+x[0]+'</span><b>'+x[2]+'</b><small>'+x[1]+'</small></div>'}).join("")+'</div><small style="color:var(--mut)">Подработка = 1 отработанный день. Время в эфире считается, пока игра открыта. Новый эфир — заход после перерыва больше 30 минут. С уровня «Энтузиаст» за просроченное задание или цель стрима теряется 2% подписчиков (не ниже уровня, не больше 5% за 10 минут).</small>'}
 visit();
 $("hd").onclick=function(e){if(e.target.closest(".fs"))fs()};
-if(g.c2)ch=g.c2;if(!g.v2){g.ord.forEach(function(o){if(o.k>=1)o.k++});g.v2=1}if(!g.q)newQ();
-setInterval(function(){visit();g.pt++;rvTick();g.m+=inc();if(g.u.a>0&&!cur){g.ac++;if(g.ac>=13-g.u.a){g.ac=0;quick(1,1)}}if(Math.random()<.3)chat(1);if(T=="live"&&!cur)render();else hdr()},1000);
-setInterval(function(){var d=Math.floor(g.s*.02*(1+.25*g.u.m)*am());if(d>0){g.m+=d;toast("Донаты зрителей: +"+fm(d)+" ₽")}win();save()},10000);
-setInterval(function(){g.mk=.8+Math.random()*.4;if(T=="inv"&&!cur)render()},60000);
+if(g.c2)ch=g.c2;if(!g.v2){g.ord.forEach(function(o){if(o.k>=1)o.k++});g.v2=1}if(g.q&&g.q.mk===undefined){var L0=lvl();g.q.mk=0;g.q.rw=Math.min(g.q.rw,Math.round(100*Math.pow(2.6,L0)+inc()*60));g.q.rs=Math.min(g.q.rs,Math.round(Math.max(10,(TH[Math.min(L0+1,19)]-TH[L0])*.05)))}if(!g.q)newQ();if(!g.sg.dl)g.sg.dl=g.pt+qT();if(g.q&&!g.q.dl)g.q.dl=g.pt+qT();
+setInterval(function(){achk();offline();visit();g.pt++;clockTick();lifeTick();tripTick();chkDl();rvTick();g.m+=inc();if(g.u.a>0&&!cur){g.ac++;if(g.ac>=13-g.u.a){g.ac=0;quick(1,1)}}if(Math.random()<.3&&!offair())chat(1);hdr();if(!cur){if(T=="live")liveTick();else if(T=="shop"||T=="stu"||T=="inv"||T=="life")render()}},1000);
+document.addEventListener("visibilitychange",function(){if(document.hidden)save()});addEventListener("pagehide",save);
+setInterval(function(){var d=offair()?0:Math.floor(g.s*.02*(1+.25*g.u.m)*am()*dk());if(d>0){g.m+=d;toast("Донаты зрителей: +"+fm(d)+" ₽")}win();save()},10000);
+setInterval(function(){if(!(g.mkt>Date.now()))g.mk=.8+Math.random()*.4;},60000);
 setInterval(ev,50000);
-render();
+function updChat(){var oc=document.querySelector(".chat");if(!oc)return;var bt=oc.scrollTop+oc.clientHeight>=oc.scrollHeight-40,cs=oc.scrollTop;oc.innerHTML=ch.length?ch.map(function(c){return"<div>"+c+"</div>"}).join(""):"<div>Чат ждёт распаковку…</div>";oc.scrollTop=bt?oc.scrollHeight:cs}
+function liveTick(){var n=Date.now(),re=0;document.querySelectorAll("[data-dl]").forEach(function(e){e.textContent=tl(+e.dataset.dl)});document.querySelectorAll("[data-at]").forEach(function(e){if(+e.dataset.at>n)updTrack(e);else if(e.textContent!=="Доставлено!")re=1});var k=[g.hev?[0,1].map(function(i){return g.m>=HE[g.hev.i][3+i][1]*g.hev.u}):"",g.debt&&g.m>=g.debt,!!daily(),!!stuck()].join();if(k!==liveKey){liveKey=k;re=1}if(re)render();else updChat()}
+var liveKey="";
+$("mn").addEventListener("pointerdown",function(){pd=Date.now()});
+["pointerup","pointercancel"].forEach(function(n){document.addEventListener(n,function(){if(pd){pd=0;if(rp){rp=0;setTimeout(function(){if(!pd)render()},150)}}})});
+if(typeof g.m!="number"||!isFinite(g.m)){g.m=5000;g.hev=null;save();toast("🛠️ Баланс был повреждён из-за ошибки. Начислено 5 000 ₽")}
+if(g.hev&&!(g.hev.u>0))g.hev=null;
+if(!g.v3){g.v3=1;if(g.q&&g.q.dl)g.q.dl+=extra(g.q.n,g.q.mk);if(g.sg.dl)g.sg.dl+=extra(g.sg.n,Math.floor(lvl()/2));save()}
+achk(1);render();offline();hdr();
+if(!g.name||!PK[g.perk])intro();
+if(wiped){save();toast("🆕 Новый сезон: все начинают сначала!")}
 </script>
 </body>
 </html>
